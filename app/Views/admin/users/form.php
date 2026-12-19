@@ -12,7 +12,7 @@ $val = static fn(string $k, mixed $d = '') => $isEdit ? ($user[$k] ?? $d) : old(
 </div>
 
 <div class="admin-card">
-  <form method="POST" action="<?= $action ?>">
+  <form method="POST" action="<?= $action ?>" enctype="multipart/form-data">
     <?= csrf_field() ?>
     <div class="row g-3">
       <div class="col-md-6">
@@ -41,7 +41,21 @@ $val = static fn(string $k, mixed $d = '') => $isEdit ? ($user[$k] ?? $d) : old(
       </div>
 
       <div class="col-12 pt-3 border-top border-secondary border-opacity-25">
-        <h2 class="h6 text-warning text-uppercase">Dados de Corretor (opcional — preencha se atua em vendas/captação)</h2>
+        <h2 class="h6 text-warning text-uppercase">Dados e Foto do Corretor</h2>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small">Foto do Corretor (JPG, PNG ou WebP)</label>
+        <input type="file" name="photo" class="form-control" accept="image/jpeg,image/png,image/webp">
+        <div class="form-text text-secondary">Recomendado: retrato quadrado ou vertical bem iluminado.</div>
+      </div>
+      <div class="col-md-6 d-flex align-items-center gap-3">
+        <?php $currentPhoto = $val('photo') ?: $val('avatar'); ?>
+        <?php if (!empty($currentPhoto)): ?>
+          <img src="<?= asset($currentPhoto) ?>" alt="Foto atual" class="rounded border border-warning" style="width:72px;height:72px;object-fit:cover;object-position:top;">
+          <small class="text-secondary">Foto atual exibida no site e nos imóveis.</small>
+        <?php else: ?>
+          <small class="text-secondary">Nenhuma foto enviada ainda.</small>
+        <?php endif; ?>
       </div>
       <div class="col-md-4">
         <label class="form-label small">Número CRECI</label>

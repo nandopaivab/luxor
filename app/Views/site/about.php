@@ -66,9 +66,16 @@
       <h2 class="h2 mb-4">Corretores e Consultores</h2>
       <div class="row g-4">
         <?php foreach ($brokers as $broker): ?>
+          <?php $brokerPhoto = $broker['photo'] ?: ($broker['avatar'] ?: ''); ?>
           <div class="col-md-6">
             <div class="luxor-panel d-flex flex-column flex-sm-row gap-4 align-items-center align-items-sm-start h-100">
-              <img src="<?= asset($broker['photo'] ?: '/assets/img/logo4.png') ?>" alt="<?= e($broker['name']) ?>" class="rounded-circle border border-gold flex-shrink-0" style="width:96px;height:96px;object-fit:cover;" loading="lazy">
+              <?php if ($brokerPhoto !== ''): ?>
+                <img src="<?= asset($brokerPhoto) ?>" alt="<?= e($broker['name']) ?>" class="border border-gold flex-shrink-0" style="width:124px;height:144px;object-fit:cover;object-position:top center;" loading="lazy">
+              <?php else: ?>
+                <div class="border border-gold flex-shrink-0 d-flex align-items-center justify-content-center" style="width:124px;height:144px;background:var(--lx-graphite-soft);">
+                  <img src="<?= asset('/assets/img/logo-symbol.png') ?>" alt="<?= e($broker['name']) ?>" style="height:42px;opacity:.8;" loading="lazy">
+                </div>
+              <?php endif; ?>
               <div>
                 <h3 class="h4 mb-1"><?= e($broker['name']) ?></h3>
                 <div class="small text-gold fw-semibold mb-2"><?= e($broker['creci']) ?></div>

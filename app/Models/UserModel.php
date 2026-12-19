@@ -63,8 +63,8 @@ class UserModel
     {
         $pdo = Database::connection();
         $stmt = $pdo->prepare(
-            'INSERT INTO users (role_id, name, email, password_hash, phone, is_active)
-             VALUES (:role_id, :name, :email, :password_hash, :phone, :is_active)'
+            'INSERT INTO users (role_id, name, email, password_hash, phone, avatar, is_active)
+             VALUES (:role_id, :name, :email, :password_hash, :phone, :avatar, :is_active)'
         );
         $stmt->execute([
             'role_id' => (int) $data['role_id'],
@@ -72,11 +72,12 @@ class UserModel
             'email' => strtolower(trim((string) $data['email'])),
             'password_hash' => password_hash((string) $data['password'], PASSWORD_DEFAULT),
             'phone' => trim((string) ($data['phone'] ?? '')) ?: null,
+            'avatar' => !empty($data['photo']) ? (string) $data['photo'] : null,
             'is_active' => !empty($data['is_active']) ? 1 : 0,
         ]);
         $userId = (int) $pdo->lastInsertId();
 
-        if (!empty($data['creci']) || !empty($data['is_broker'])) {
+        if (!empty($data['creci']) || !empty($data['is_broker']) || !empty($data['photo'])) {
             self::syncBroker($userId, $data);
         }
 
@@ -101,10 +102,15 @@ class UserModel
             $params['password_hash'] = password_hash((string) $data['password'], PASSWORD_DEFAULT);
         }
 
+        if (!empty($data['photo'])) {
+            $sql .= ', avatar = :avatar';
+            $params['avatar'] = (string) $data['photo'];
+        }
+
         $sql .= ' WHERE id = :id';
         $pdo->prepare($sql)->execute($params);
 
-        if (!empty($data['creci']) || !empty($data['is_broker'])) {
+        if (!empty($data['creci']) || !empty($data['is_broker']) || !empty($data['photo'])) {
             self::syncBroker($id, $data);
         }
     }
@@ -122,32 +128,35 @@ class UserModel
     private static function syncBroker(int $userId, array $data): void
     {
         $pdo = Database::connection();
-        $check = $pdo->prepare('SELECT id FROM brokers WHERE user_id = :uid LIMIT 1');
+        $check = $pdo->prepare('SELECT id, photo FROM brokers WHERE user_id = :uid LIMIT 1');
         $check->execute(['uid' => $userId]);
-        $brokerId = $check->fetchColumn();
+        $existingBroker = $check->fetch(PDO::FETCH_ASSOC);
+
+        $photo = !empty($data['photo']) ? (string) $data['photo'] : ($existingBroker['photo'] ?? null);
 
         $params = [
             'creci' => trim((string) ($data['creci'] ?? 'Em atualização')),
             'whatsapp' => clean_phone((string) ($data['whatsapp'] ?? $data['phone'] ?? '')) ?: null,
             'specialty' => trim((string) ($data['specialty'] ?? '')) ?: null,
             'bio' => trim((string) ($data['bio'] ?? '')) ?: null,
+            'photo' => $photo,
             'commission_rate' => parse_decimal($data['commission_rate'] ?? null),
             'is_featured' => !empty($data['is_featured']) ? 1 : 0,
             'is_active' => !empty($data['is_active']) ? 1 : 0,
         ];
 
-        if ($brokerId) {
-            $params['id'] = (int) $brokerId;
+        if ($existingBroker) {
+            $params['id'] = (int) $existingBroker['id'];
             $pdo->prepare(
                 'UPDATE brokers SET creci = :creci, whatsapp = :whatsapp, specialty = :specialty,
-                 bio = :bio, commission_rate = :commission_rate, is_featured = :is_featured, is_active = :is_active
+                 bio = :bio, photo = :photo, commission_rate = :commission_rate, is_featured = :is_featured, is_active = :is_active
                  WHERE id = :id'
             )->execute($params);
         } else {
             $params['user_id'] = $userId;
             $pdo->prepare(
-                'INSERT INTO brokers (user_id, creci, whatsapp, specialty, bio, commission_rate, is_featured, is_active)
-                 VALUES (:user_id, :creci, :whatsapp, :specialty, :bio, :commission_rate, :is_featured, :is_active)'
+                'INSERT INTO brokers (user_id, creci, whatsapp, specialty, bio, photo, commission_rate, is_featured, is_active)
+                 VALUES (:user_id, :creci, :whatsapp, :specialty, :bio, :photo, :commission_rate, :is_featured, :is_active)'
             )->execute($params);
         }
     }

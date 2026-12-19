@@ -24,8 +24,17 @@
         <?php foreach ($users as $u): ?>
           <tr>
             <td>
-              <strong><?= e($u['name']) ?></strong>
-              <div class="small text-secondary"><?= e($u['email']) ?></div>
+              <div class="d-flex align-items-center gap-2">
+                <?php if (!empty($u['avatar'])): ?>
+                  <img src="<?= asset($u['avatar']) ?>" alt="" class="rounded-circle border border-warning" style="width:36px;height:36px;object-fit:cover;object-position:top;">
+                <?php else: ?>
+                  <span class="rounded-circle bg-dark border border-secondary d-inline-flex align-items-center justify-content-center text-warning small" style="width:36px;height:36px;"><?= e(mb_strtoupper(mb_substr((string) $u['name'], 0, 1))) ?></span>
+                <?php endif; ?>
+                <div>
+                  <strong><?= e($u['name']) ?></strong>
+                  <div class="small text-secondary"><?= e($u['email']) ?></div>
+                </div>
+              </div>
             </td>
             <td><span class="badge bg-dark border border-warning text-warning"><?= e($u['role_name']) ?></span></td>
             <td class="small"><?= e($u['creci'] ?: '—') ?></td>

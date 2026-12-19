@@ -285,11 +285,73 @@ $gridProperties = count($featuredProperties) > 1 ? array_slice($featuredProperti
   </div>
 </section>
 
-<!-- 05. ATUAÇÃO REGIONAL NO ESPÍRITO SANTO (SEO LOCAL) -->
-<?php if (!empty($localPages)): ?>
-<section class="luxor-section-sm bg-graphite border-top border-gold">
+<!-- 05. CORRETORES E CONSULTORES PATRIMONIAIS -->
+<?php if (!empty($brokers)): ?>
+<section class="luxor-section bg-graphite border-top border-gold" id="corretores">
   <div class="container">
-    <div class="luxor-kicker">05 • Inteligência Regional</div>
+    <div class="row align-items-end mb-5 g-3">
+      <div class="col-lg-7">
+        <div class="luxor-kicker">05 • Atendimento Especializado</div>
+        <h2 class="display-4 mb-0">Corretores Responsáveis</h2>
+      </div>
+      <div class="col-lg-5 text-lg-end">
+        <a href="<?= url('/sobre') ?>" class="btn btn-luxor-outline">
+          Conhecer a Equipe <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <?php foreach ($brokers as $broker): ?>
+        <?php
+          $hasPhoto = !empty($broker['photo']) || !empty($broker['avatar']);
+          $brokerPhoto = $broker['photo'] ?: ($broker['avatar'] ?: '');
+        ?>
+        <div class="col-lg-6">
+          <div class="d-flex flex-column flex-sm-row border border-gold h-100 overflow-hidden" style="background:var(--lx-onyx);">
+            <div class="flex-shrink-0" style="width:100%;max-width:210px;min-height:240px;background:var(--lx-graphite-soft);">
+              <?php if ($hasPhoto): ?>
+                <img src="<?= asset($brokerPhoto) ?>" alt="<?= e($broker['name']) ?> — <?= e($broker['creci']) ?>" style="width:100%;height:100%;object-fit:cover;object-position:top center;" loading="lazy">
+              <?php else: ?>
+                <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center p-4 text-center">
+                  <img src="<?= asset('/assets/img/logo-symbol.png') ?>" alt="Luxor" style="height:48px;opacity:.75;" loading="lazy">
+                  <small class="text-muted-luxor mt-2">Foto pelo Painel</small>
+                </div>
+              <?php endif; ?>
+            </div>
+            <div class="p-4 d-flex flex-column justify-content-between flex-grow-1">
+              <div>
+                <div class="small text-gold text-uppercase fw-semibold mb-1" style="letter-spacing:.18em;"><?= e($broker['creci']) ?></div>
+                <h3 class="h3 mb-2"><?= e($broker['name']) ?></h3>
+                <?php if (!empty($broker['specialty'])): ?>
+                  <div class="small text-white mb-2"><?= e($broker['specialty']) ?></div>
+                <?php endif; ?>
+                <?php if (!empty($broker['bio'])): ?>
+                  <p class="small text-muted-luxor mb-3"><?= e($broker['bio']) ?></p>
+                <?php endif; ?>
+              </div>
+              <div class="d-flex flex-wrap gap-2 pt-2">
+                <?php if (!empty($broker['whatsapp'])): ?>
+                  <a href="<?= e(whatsapp_url($broker['whatsapp'], 'Olá ' . $broker['name'] . ', encontrei seu perfil no site da Luxor Negócios Imobiliários e gostaria de atendimento.')) ?>" target="_blank" rel="noopener" class="btn btn-luxor-whatsapp btn-sm py-2 px-3">
+                    <i class="bi bi-whatsapp me-1"></i>WhatsApp
+                  </a>
+                <?php endif; ?>
+                <a href="<?= url('/contato') ?>" class="btn btn-luxor-outline btn-sm py-2 px-3">Agendar Reunião</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
+
+<!-- 06. ATUAÇÃO REGIONAL NO ESPÍRITO SANTO (SEO LOCAL) -->
+<?php if (!empty($localPages)): ?>
+<section class="luxor-section-sm border-top border-gold">
+  <div class="container">
+    <div class="luxor-kicker">06 • Inteligência Regional</div>
     <h2 class="h2 mb-4">Mercados e Bairros de Atuação</h2>
     <div class="row g-3">
       <?php foreach ($localPages as $lp): ?>

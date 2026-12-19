@@ -8,6 +8,7 @@ use App\Core\Controller;
 use App\Core\Session;
 use App\Models\UserModel;
 use App\Services\ActivityLogger;
+use App\Services\UploadService;
 
 class UserAdminController extends Controller
 {
@@ -46,8 +47,20 @@ class UserAdminController extends Controller
             $this->redirect('/admin/usuarios/novo');
         }
 
+        $data = $_POST;
+        if (!empty($_FILES['photo']) && (int) ($_FILES['photo']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
+            try {
+                $uploaded = UploadService::uploadImage($_FILES['photo'], 'brokers', true);
+                $data['photo'] = $uploaded['webp_path'] ?: $uploaded['file_path'];
+            } catch (\Throwable $e) {
+                Session::setOld($_POST);
+                Session::flash('error', 'Erro no upload da foto: ' . $e->getMessage());
+                $this->redirect('/admin/usuarios/novo');
+            }
+        }
+
         try {
-            $userId = UserModel::create($_POST);
+            $userId = UserModel::create($data);
             ActivityLogger::log('user.create', 'user', $userId, "Usuário criado: {$name} ({$email})");
             Session::flash('success', 'Usuário cadastrado com sucesso.');
             $this->redirect('/admin/usuarios');
@@ -84,13 +97,24 @@ class UserAdminController extends Controller
             $this->redirect('/admin/usuarios/' . $id . '/editar');
         }
 
+        $data = $_POST;
         // Impede o admin de desativar a si mesmo
-        if ($id === Auth::id() && empty($_POST['is_active'])) {
-            $_POST['is_active'] = 1;
+        if ($id === Auth::id() && empty($data['is_active'])) {
+            $data['is_active'] = 1;
+        }
+
+        if (!empty($_FILES['photo']) && (int) ($_FILES['photo']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
+            try {
+                $uploaded = UploadService::uploadImage($_FILES['photo'], 'brokers', true);
+                $data['photo'] = $uploaded['webp_path'] ?: $uploaded['file_path'];
+            } catch (\Throwable $e) {
+                Session::flash('error', 'Erro no upload da foto: ' . $e->getMessage());
+                $this->redirect('/admin/usuarios/' . $id . '/editar');
+            }
         }
 
         try {
-            UserModel::update($id, $_POST);
+            UserModel::update($id, $data);
             ActivityLogger::log('user.update', 'user', $id, "Usuário #{$id} atualizado.");
             Session::flash('success', 'Usuário atualizado com sucesso.');
         } catch (\Throwable $e) {
