@@ -1,0 +1,34 @@
+# ==============================================================================
+# LUXOR NEGÓCIOS IMOBILIÁRIOS — .HTACCESS RAIZ (COMPATIBILIDADE PLESK)
+# Garante funcionamento imediato caso o Document Root no Plesk aponte para /httpdocs
+# e protege todos os diretórios internos do sistema.
+# ==============================================================================
+
+Options -Indexes -MultiViews
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloqueia acesso direto a pastas e arquivos internos do sistema
+    RewriteRule ^(app|config|database|docs|scripts|storage|tests)(/|$) - [F,L,NC]
+    RewriteRule ^(\.env|\.git|composer\.(json|lock)) - [F,L,NC]
+
+    # Encaminha arquivos estáticos de /assets e /uploads para /public
+    RewriteCond %{REQUEST_URI} ^/(assets|uploads)/
+    RewriteRule ^(.*)$ public/$1 [L]
+
+    # Encaminha todas as demais requisições para o Front Controller em public/index.php
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/index.php [L]
+</IfModule>
+
+<FilesMatch "(^\.|\.env|\.sql$|\.log$|\.bak$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

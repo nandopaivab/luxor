@@ -41,7 +41,6 @@ $metaPixel = trim((string) ($settings['meta_pixel_id'] ?? ''));
   <link rel="canonical" href="<?= e($seoCanonical) ?>">
   <link rel="icon" type="image/png" href="<?= asset('/assets/img/favicon.png') ?>">
 
-  <!-- Open Graph & Social -->
   <meta property="og:locale" content="pt_BR">
   <meta property="og:type" content="<?= e($seoOgType) ?>">
   <meta property="og:site_name" content="<?= e($companyName) ?>">
@@ -58,15 +57,13 @@ $metaPixel = trim((string) ($settings['meta_pixel_id'] ?? ''));
   <meta name="google-site-verification" content="<?= e($gsc) ?>">
   <?php endif; ?>
 
-  <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Bootstrap 5.3 & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="<?= asset('/assets/css/luxor.css') ?>" rel="stylesheet">
+  <link href="<?= asset('/assets/css/luxor.css') ?>?v=202602" rel="stylesheet">
 
   <?php foreach ($schemas as $schema): ?>
   <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
@@ -90,79 +87,75 @@ $metaPixel = trim((string) ($settings['meta_pixel_id'] ?? ''));
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?= e($gtm) ?>" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <?php endif; ?>
 
-  <!-- Barra Institucional Superior -->
-  <div class="luxor-topbar d-none d-lg-block">
-    <div class="container d-flex justify-content-between align-items-center">
-      <div class="d-flex align-items-center gap-4">
-        <span><strong class="text-gold"><?= e($companyCreci) ?></strong> — <?= e($settings['company_address'] ?? 'Vitória / ES') ?></span>
-        <a href="tel:<?= e(clean_phone($companyPhone)) ?>"><i class="bi bi-telephone me-1 text-gold"></i><?= e($companyPhone) ?></a>
-        <a href="mailto:<?= e($companyEmail) ?>"><i class="bi bi-envelope me-1 text-gold"></i><?= e($companyEmail) ?></a>
+  <!-- Cabeçalho Editorial Minimalista -->
+  <header class="lx-header">
+    <div class="container lx-header-inner">
+      <a class="lx-brand" href="<?= url('/') ?>" title="<?= e($companyName) ?>">
+        <img src="<?= asset('/assets/img/logo4.png') ?>" alt="<?= e($companyName) ?> — Logomarca Oficial" width="50" height="50">
+        <span class="lx-brand-text">
+          <span class="lx-brand-title">LUXOR</span>
+          <span class="lx-brand-sub">Negócios Imobiliários</span>
+        </span>
+      </a>
+
+      <nav class="d-none d-xl-block" aria-label="Navegação principal">
+        <ul class="lx-nav-links">
+          <li><a class="<?= $currentPath === '/comprar' ? 'active' : '' ?>" href="<?= url('/comprar') ?>">Comprar</a></li>
+          <?php if ($enableRentals): ?>
+          <li><a class="<?= $currentPath === '/alugar' ? 'active' : '' ?>" href="<?= url('/alugar') ?>">Alugar</a></li>
+          <?php endif; ?>
+          <li><a class="<?= $currentPath === '/destaques' ? 'active' : '' ?>" href="<?= url('/destaques') ?>">Destaques</a></li>
+          <li><a class="<?= $currentPath === '/avaliacao-de-imoveis' ? 'active' : '' ?>" href="<?= url('/avaliacao-de-imoveis') ?>">Avaliação</a></li>
+          <li><a class="<?= $currentPath === '/sobre' ? 'active' : '' ?>" href="<?= url('/sobre') ?>">Sobre</a></li>
+          <li><a class="<?= $currentPath === '/contato' ? 'active' : '' ?>" href="<?= url('/contato') ?>">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="d-flex align-items-center gap-2">
+        <a href="<?= url('/vender-meu-imovel') ?>" class="btn btn-luxor-outline py-2 px-3 d-none d-md-inline-flex align-items-center">
+          Vender Meu Imóvel
+        </a>
+        <button class="lx-menu-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#lxOffcanvasMenu" aria-controls="lxOffcanvasMenu" aria-label="Abrir menu completo">
+          <i class="bi bi-list fs-5"></i>
+        </button>
       </div>
-      <div class="d-flex align-items-center gap-3">
-        <a href="javascript:void(0)" onclick="toggleLuxorWhatsApp()"><i class="bi bi-whatsapp text-success me-1"></i>Atendimento WhatsApp</a>
-        <?php if (!empty($settings['social_instagram'])): ?>
-        <a href="<?= e($settings['social_instagram']) ?>" target="_blank" rel="noopener" aria-label="Instagram Luxor"><i class="bi bi-instagram"></i></a>
+    </div>
+  </header>
+
+  <!-- Menu Lateral Offcanvas -->
+  <div class="offcanvas offcanvas-end lx-offcanvas" tabindex="-1" id="lxOffcanvasMenu" aria-labelledby="lxOffcanvasMenuLabel">
+    <div class="offcanvas-header border-bottom border-gold py-4 px-4">
+      <div>
+        <div class="lx-brand-title" id="lxOffcanvasMenuLabel">LUXOR</div>
+        <div class="lx-brand-sub"><?= e($companyCreci) ?></div>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+    </div>
+    <div class="offcanvas-body px-4 py-4 d-flex flex-column justify-content-between">
+      <ul class="list-unstyled d-flex flex-column gap-3 mb-4">
+        <li><a class="fs-5 font-serif text-white d-block" href="<?= url('/') ?>">Página Inicial</a></li>
+        <li><a class="fs-5 font-serif text-white d-block" href="<?= url('/comprar') ?>">Comprar Imóveis</a></li>
+        <?php if ($enableRentals): ?>
+        <li><a class="fs-5 font-serif text-white d-block" href="<?= url('/alugar') ?>">Alugar Imóveis</a></li>
         <?php endif; ?>
-        <?php if (!empty($settings['social_youtube'])): ?>
-        <a href="<?= e($settings['social_youtube']) ?>" target="_blank" rel="noopener" aria-label="YouTube Luxor"><i class="bi bi-youtube"></i></a>
-        <?php endif; ?>
+        <li><a class="fs-5 font-serif text-white d-block" href="<?= url('/destaques') ?>">Imóveis em Destaque</a></li>
+        <li><a class="fs-5 font-serif text-gold d-block" href="<?= url('/vender-meu-imovel') ?>">Vender Meu Imóvel</a></li>
+        <li><a class="fs-5 font-serif text-white d-block" href="<?= url('/avaliacao-de-imoveis') ?>">Avaliação Patrimonial</a></li>
+        <li><a class="fs-5 font-serif text-white d-block" href="<?= url('/sobre') ?>">Sobre a Luxor</a></li>
+        <li><a class="fs-5 font-serif text-white d-block" href="<?= url('/contato') ?>">Contato</a></li>
+      </ul>
+
+      <div class="pt-4 border-top border-gold small text-sand">
+        <div class="mb-2"><i class="bi bi-telephone text-gold me-2"></i><?= e($companyPhone) ?></div>
+        <div class="mb-3"><i class="bi bi-envelope text-gold me-2"></i><?= e($companyEmail) ?></div>
+        <button type="button" class="btn btn-luxor-whatsapp w-100 mb-3" data-bs-dismiss="offcanvas" onclick="toggleLuxorWhatsApp()">
+          <i class="bi bi-whatsapp me-2"></i>Atendimento WhatsApp
+        </button>
+        <a href="<?= url('/admin/login') ?>" class="text-muted-luxor"><i class="bi bi-shield-lock me-1"></i>Acesso Administrativo</a>
       </div>
     </div>
   </div>
 
-  <!-- Navegação Principal -->
-  <header class="sticky-top">
-    <nav class="navbar navbar-expand-lg navbar-dark luxor-navbar">
-      <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-3" href="<?= url('/') ?>" title="<?= e($companyName) ?>">
-          <img src="<?= asset('/assets/img/logo4.png') ?>" alt="<?= e($companyName) ?> — Logomarca Oficial" width="62" height="62">
-          <span class="d-none d-sm-flex flex-column lh-1">
-            <span class="font-serif fs-4 text-white fw-semibold" style="letter-spacing:.12em;">LUXOR</span>
-            <small class="text-gold" style="font-size:.62rem;letter-spacing:.22em;">NEGÓCIOS IMOBILIÁRIOS</small>
-          </span>
-        </a>
-
-        <button class="navbar-toggler border-gold" type="button" data-bs-toggle="collapse" data-bs-target="#luxorMainNav" aria-controls="luxorMainNav" aria-expanded="false" aria-label="Abrir menu">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="luxorMainNav">
-          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-            <li class="nav-item">
-              <a class="nav-link <?= $currentPath === '/' ? 'active' : '' ?>" href="<?= url('/') ?>">Início</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link <?= $currentPath === '/sobre' ? 'active' : '' ?>" href="<?= url('/sobre') ?>">Sobre</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link <?= $currentPath === '/comprar' ? 'active' : '' ?>" href="<?= url('/comprar') ?>">Comprar</a>
-            </li>
-            <?php if ($enableRentals): ?>
-            <li class="nav-item">
-              <a class="nav-link <?= $currentPath === '/alugar' ? 'active' : '' ?>" href="<?= url('/alugar') ?>">Alugar</a>
-            </li>
-            <?php endif; ?>
-            <li class="nav-item">
-              <a class="nav-link <?= $currentPath === '/destaques' ? 'active' : '' ?>" href="<?= url('/destaques') ?>">Destaques</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link <?= $currentPath === '/avaliacao-de-imoveis' ? 'active' : '' ?>" href="<?= url('/avaliacao-de-imoveis') ?>">Avaliação</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link <?= $currentPath === '/contato' ? 'active' : '' ?>" href="<?= url('/contato') ?>">Contato</a>
-            </li>
-            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-              <a class="btn btn-luxor-gold btn-sm px-3 py-2" href="<?= url('/vender-meu-imovel') ?>">
-                Vender Meu Imóvel
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Mensagens de retorno -->
   <?php if (!empty($flashes)): ?>
   <div class="container mt-3">
     <?php foreach ($flashes as $type => $messages): ?>
@@ -181,56 +174,54 @@ $metaPixel = trim((string) ($settings['meta_pixel_id'] ?? ''));
     <?= $content ?>
   </main>
 
-  <!-- Rodapé Institucional -->
-  <footer class="luxor-footer">
+  <!-- Rodapé Editorial Monumental -->
+  <footer class="lx-footer">
     <div class="container">
       <div class="row g-5">
         <div class="col-lg-4">
           <div class="d-flex align-items-center gap-3 mb-3">
-            <img src="<?= asset('/assets/img/logo4.png') ?>" alt="<?= e($companyName) ?>" height="64" loading="lazy">
-            <div>
-              <div class="font-serif fs-4 text-white fw-semibold" style="letter-spacing:.12em;">LUXOR</div>
-              <div class="text-gold" style="font-size:.68rem;letter-spacing:.2em;">NEGÓCIOS IMOBILIÁRIOS</div>
+            <img src="<?= asset('/assets/img/logo4.png') ?>" alt="<?= e($companyName) ?>" height="54" loading="lazy">
+            <div class="lx-brand-text">
+              <span class="lx-brand-title">LUXOR</span>
+              <span class="lx-brand-sub">Negócios Imobiliários</span>
             </div>
           </div>
-          <p class="text-sand small mb-3"><?= e($companyTagline) ?></p>
-          <p class="text-muted-luxor small mb-1"><strong class="text-white"><?= e($companyCreci) ?></strong> — <?= e($settings['company_legal_name'] ?? 'Luxor Empreendimentos Imobiliários') ?></p>
-          <p class="text-muted-luxor small mb-0"><?= e($settings['company_hours'] ?? '') ?></p>
+          <p class="font-serif fs-4 text-gold mb-3" style="font-style:italic;">“<?= e($companyTagline) ?>”</p>
+          <p class="small text-muted-luxor mb-1"><strong class="text-white"><?= e($companyCreci) ?></strong> • <?= e($settings['company_legal_name'] ?? 'Luxor Empreendimentos Imobiliários') ?></p>
+          <p class="small text-muted-luxor mb-0"><?= e($settings['company_hours'] ?? '') ?></p>
         </div>
 
         <div class="col-6 col-lg-2">
-          <h5>Navegação</h5>
+          <h5>Portfólio</h5>
           <ul>
-            <li><a href="<?= url('/') ?>">Página Inicial</a></li>
-            <li><a href="<?= url('/sobre') ?>">Sobre a Luxor</a></li>
             <li><a href="<?= url('/comprar') ?>">Comprar Imóveis</a></li>
             <?php if ($enableRentals): ?>
             <li><a href="<?= url('/alugar') ?>">Alugar Imóveis</a></li>
             <?php endif; ?>
-            <li><a href="<?= url('/destaques') ?>">Imóveis em Destaque</a></li>
+            <li><a href="<?= url('/destaques') ?>">Destaques</a></li>
             <li><a href="<?= url('/vender-meu-imovel') ?>">Vender Meu Imóvel</a></li>
-            <li><a href="<?= url('/avaliacao-de-imoveis') ?>">Avaliação de Imóveis</a></li>
-            <li><a href="<?= url('/contato') ?>">Contato</a></li>
+            <li><a href="<?= url('/avaliacao-de-imoveis') ?>">Avaliação</a></li>
+            <li><a href="<?= url('/sobre') ?>">Sobre a Luxor</a></li>
           </ul>
         </div>
 
         <div class="col-6 col-lg-3">
-          <h5>Regiões Atendidas</h5>
+          <h5>Regiões no ES</h5>
           <ul>
             <li><a href="<?= url('/imoveis-de-luxo-em-vitoria-es') ?>">Imóveis de Luxo em Vitória ES</a></li>
             <li><a href="<?= url('/apartamentos-a-venda-na-praia-do-canto') ?>">Apartamentos na Praia do Canto</a></li>
             <li><a href="<?= url('/imoveis-em-jardim-camburi') ?>">Imóveis em Jardim Camburi</a></li>
             <li><a href="<?= url('/casas-a-venda-em-vila-velha') ?>">Casas e Imóveis em Vila Velha</a></li>
             <li><a href="<?= url('/imoveis-de-alto-padrao-em-guarapari') ?>">Alto Padrão em Guarapari</a></li>
-            <li><a href="<?= url('/avaliacao-de-imoveis-em-vitoria') ?>">Avaliação de Imóveis em Vitória</a></li>
+            <li><a href="<?= url('/avaliacao-de-imoveis-em-vitoria') ?>">Avaliação em Vitória</a></li>
           </ul>
         </div>
 
         <div class="col-lg-3">
-          <h5>Atendimento</h5>
+          <h5>Relacionamento</h5>
           <ul>
-            <li><i class="bi bi-whatsapp text-gold me-2"></i><a href="javascript:void(0)" onclick="toggleLuxorWhatsApp()"><?= e($companyPhone) ?></a></li>
-            <li><i class="bi bi-envelope text-gold me-2"></i><a href="mailto:<?= e($companyEmail) ?>"><?= e($companyEmail) ?></a></li>
+            <li><a href="javascript:void(0)" onclick="toggleLuxorWhatsApp()"><i class="bi bi-whatsapp text-gold me-2"></i><?= e($companyPhone) ?></a></li>
+            <li><a href="mailto:<?= e($companyEmail) ?>"><i class="bi bi-envelope text-gold me-2"></i><?= e($companyEmail) ?></a></li>
             <li><i class="bi bi-geo-alt text-gold me-2"></i><?= e($settings['company_address'] ?? 'Vitória — ES') ?></li>
           </ul>
           <div class="d-flex gap-3 mt-3 fs-5">
@@ -245,32 +236,32 @@ $metaPixel = trim((string) ($settings['meta_pixel_id'] ?? ''));
             <?php endif; ?>
           </div>
           <div class="mt-4">
-            <a href="<?= url('/admin/login') ?>" class="small text-muted-luxor"><i class="bi bi-shield-lock me-1"></i>Área Administrativa</a>
+            <a href="<?= url('/admin/login') ?>" class="small text-muted-luxor"><i class="bi bi-shield-lock me-1"></i>Painel Administrativo</a>
           </div>
         </div>
       </div>
 
-      <div class="luxor-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-        <div>
-          &copy; <?= date('Y') ?> <strong><?= e($companyName) ?></strong> — <?= e($companyCreci) ?>. Todos os direitos reservados.
-        </div>
+      <div class="lx-footer-watermark" aria-hidden="true">LUXOR</div>
+
+      <div class="lx-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <div>&copy; <?= date('Y') ?> <strong><?= e($companyName) ?></strong> — <?= e($companyCreci) ?>. Todos os direitos reservados.</div>
         <div class="d-flex flex-wrap gap-3">
-          <a href="<?= url('/politica-de-privacidade') ?>" class="text-muted-luxor">Política de Privacidade</a>
-          <a href="<?= url('/politica-de-cookies') ?>" class="text-muted-luxor">Política de Cookies</a>
+          <a href="<?= url('/politica-de-privacidade') ?>" class="text-muted-luxor">Privacidade</a>
+          <a href="<?= url('/politica-de-cookies') ?>" class="text-muted-luxor">Cookies</a>
           <a href="<?= url('/termos-de-uso') ?>" class="text-muted-luxor">Termos de Uso</a>
-          <a href="javascript:void(0)" onclick="openCookiePreferences()" class="text-muted-luxor">Gerenciar Cookies</a>
+          <a href="javascript:void(0)" onclick="openCookiePreferences()" class="text-muted-luxor">Preferências</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Widget Flutuante WhatsApp (integrado ao CRM) -->
+  <!-- Widget WhatsApp -->
   <div class="luxor-wa-widget">
     <div class="luxor-wa-popup" id="luxorWaPopup" role="dialog" aria-label="Atendimento via WhatsApp">
       <div class="luxor-wa-popup-header">
         <div>
-          <strong class="text-white d-block"><i class="bi bi-whatsapp text-success me-2"></i>Atendimento Luxor</strong>
-          <small class="text-muted-luxor">Fale agora com um consultor patrimonial</small>
+          <strong class="text-white d-block"><i class="bi bi-whatsapp text-success me-2"></i>Concierge Luxor</strong>
+          <small class="text-muted-luxor">Atendimento direto com um especialista</small>
         </div>
         <button type="button" class="btn-close btn-close-white btn-sm" id="luxorWaClose" aria-label="Fechar"></button>
       </div>
@@ -282,7 +273,7 @@ $metaPixel = trim((string) ($settings['meta_pixel_id'] ?? ''));
             <input type="text" id="wa_name" class="form-control form-control-sm luxor-form-control" required placeholder="Nome completo">
           </div>
           <div class="mb-2">
-            <label for="wa_phone" class="form-label small text-sand mb-1">Seu WhatsApp / Telefone *</label>
+            <label for="wa_phone" class="form-label small text-sand mb-1">Seu WhatsApp *</label>
             <input type="tel" id="wa_phone" class="form-control form-control-sm luxor-form-control" required placeholder="(27) 99999-9999">
           </div>
           <div class="mb-3">
@@ -290,7 +281,7 @@ $metaPixel = trim((string) ($settings['meta_pixel_id'] ?? ''));
             <textarea id="wa_message" rows="2" class="form-control form-control-sm luxor-form-control" required><?= e($waDefaultMsg) ?></textarea>
           </div>
           <p class="text-muted-luxor mb-2" style="font-size:.7rem;">
-            Ao continuar, você concorda com nossa <a href="<?= url('/politica-de-privacidade') ?>">Política de Privacidade</a> (LGPD).
+            Ao continuar, você concorda com nossa <a href="<?= url('/politica-de-privacidade') ?>">Política de Privacidade</a>.
           </p>
           <button type="submit" class="btn btn-luxor-whatsapp w-100 btn-sm">
             <i class="bi bi-whatsapp me-1"></i>Iniciar Conversa
@@ -304,22 +295,22 @@ $metaPixel = trim((string) ($settings['meta_pixel_id'] ?? ''));
     </button>
   </div>
 
-  <!-- Banner de Cookies LGPD -->
+  <!-- Banner LGPD -->
   <div class="luxor-cookie-banner" id="luxorCookieBanner" role="region" aria-label="Aviso de Cookies">
     <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
       <div class="small text-sand">
         <strong class="text-white d-block mb-1"><i class="bi bi-shield-check text-gold me-1"></i>Privacidade e Cookies (LGPD)</strong>
-        Utilizamos cookies essenciais e analíticos para melhorar sua experiência, lembrar suas preferências e mensurar o desempenho do portal. Saiba mais em nossa
+        Utilizamos cookies essenciais e analíticos para aprimorar sua experiência. Consulte nossa
         <a href="<?= url('/politica-de-cookies') ?>">Política de Cookies</a> e <a href="<?= url('/politica-de-privacidade') ?>">Política de Privacidade</a>.
       </div>
       <div class="d-flex flex-shrink-0 gap-2">
-        <button type="button" class="btn btn-luxor-outline btn-sm" onclick="setLuxorCookieConsent('essential')">Apenas essenciais</button>
-        <button type="button" class="btn btn-luxor-gold btn-sm" onclick="setLuxorCookieConsent('all')">Aceitar todos</button>
+        <button type="button" class="btn btn-luxor-outline btn-sm py-2 px-3" onclick="setLuxorCookieConsent('essential')">Essenciais</button>
+        <button type="button" class="btn btn-luxor-gold btn-sm py-2 px-3" onclick="setLuxorCookieConsent('all')">Aceitar</button>
       </div>
     </div>
   </div>
 
-  <!-- Lightbox de Imagens -->
+  <!-- Lightbox -->
   <div class="luxor-lightbox" id="luxorLightbox" role="dialog" aria-label="Imagem ampliada">
     <img id="luxorLightboxImg" src="" alt="Visualização ampliada">
   </div>

@@ -4,7 +4,7 @@
 /** @var array $breadcrumbs */
 ?>
 
-<section class="luxor-hero" style="min-height:48vh;background-image:url('<?= asset('/assets/img/owner-capture.jpg') ?>');">
+<section class="lx-hero" style="min-height:48vh;padding-bottom:3.5rem;background-image:url('<?= asset('/assets/img/owner-capture.jpg') ?>');">
   <div class="container">
     <nav class="luxor-breadcrumb" aria-label="Breadcrumb">
       <?php foreach ($breadcrumbs as $idx => $b): ?>
@@ -19,7 +19,7 @@
     <div class="luxor-kicker">Captação de Proprietários</div>
     <h1 class="display-3 mb-3">QUER VENDER SEU IMÓVEL?</h1>
     <p class="font-serif fs-3 text-gold mb-3" style="font-style:italic;">“Seu imóvel merece uma estratégia de venda profissional.”</p>
-    <p class="luxor-hero-lead mb-0">
+    <p class="lx-hero-subtitle mb-0">
       Representamos proprietários que buscam agilidade, proteção patrimonial, apresentação impecável e negociação conduzida com total transparência e sigilo.
     </p>
   </div>
