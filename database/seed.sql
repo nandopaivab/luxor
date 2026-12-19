@@ -178,7 +178,8 @@ INSERT INTO `website_settings` (`setting_key`, `setting_value`, `setting_group`,
 ('google_search_console', '', 'integrations', 'Google Search Console (código meta google-site-verification)', 'text'),
 ('google_analytics_id', '', 'integrations', 'Google Analytics 4 (Measurement ID — ex: G-XXXXXXXXXX)', 'text'),
 ('google_tag_manager_id', '', 'integrations', 'Google Tag Manager (Container ID — ex: GTM-XXXXXXX)', 'text'),
-('meta_pixel_id', '', 'integrations', 'Meta Pixel ID', 'text')
+('meta_pixel_id', '', 'integrations', 'Meta Pixel ID', 'text'),
+('google_maps_api_key', '', 'integrations', 'Google Maps JavaScript API Key (opcional — mapa interativo já funciona sem chave)', 'text')
 ON DUPLICATE KEY UPDATE `label` = VALUES(`label`);
 
 -- ------------------------------------------------------------------------------

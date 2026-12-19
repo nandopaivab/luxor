@@ -8,6 +8,7 @@ use App\Core\Controller;
 use App\Core\Session;
 use App\Models\CatalogModel;
 use App\Models\PropertyModel;
+use App\Models\SettingModel;
 use App\Models\UserModel;
 use App\Services\ActivityLogger;
 use App\Services\UploadService;
@@ -52,6 +53,7 @@ class PropertyAdminController extends Controller
             'propertyTypes' => CatalogModel::propertyTypes(false),
             'features' => CatalogModel::propertyFeatures(false),
             'brokers' => UserModel::brokers(false),
+            'googleMapsApiKey' => SettingModel::get('google_maps_api_key', ''),
         ]);
     }
 
@@ -112,6 +114,7 @@ class PropertyAdminController extends Controller
             'propertyTypes' => CatalogModel::propertyTypes(false),
             'features' => CatalogModel::propertyFeatures(false),
             'brokers' => UserModel::brokers(false),
+            'googleMapsApiKey' => SettingModel::get('google_maps_api_key', ''),
         ]);
     }
 

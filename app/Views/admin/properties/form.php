@@ -176,11 +176,45 @@ $selectedFeatures = $isEdit ? ($property['feature_ids'] ?? []) : [];
           </div>
           <div class="col-md-6">
             <label class="form-label small">Latitude (opcional)</label>
-            <input type="text" name="latitude" value="<?= e($val('latitude')) ?>" class="form-control" placeholder="-20.2976000">
+            <input type="text" name="latitude" id="prop_latitude" value="<?= e($val('latitude')) ?>" class="form-control" placeholder="-20.2976000">
           </div>
           <div class="col-md-6">
             <label class="form-label small">Longitude (opcional)</label>
-            <input type="text" name="longitude" value="<?= e($val('longitude')) ?>" class="form-control" placeholder="-40.2925000">
+            <input type="text" name="longitude" id="prop_longitude" value="<?= e($val('longitude')) ?>" class="form-control" placeholder="-40.2925000">
+          </div>
+
+          <!-- Seletor Interativo de Mapa (Clique, Arraste, Busca, GPS ou Link do Google Maps) -->
+          <div class="col-12 mt-3">
+            <div class="p-3 rounded border border-warning border-opacity-25 bg-black bg-opacity-25">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <label class="form-label small text-warning mb-0 fw-semibold">
+                  <i class="bi bi-geo-alt-fill me-1"></i>Marcar Localização no Mapa (clique ou arraste o pino)
+                </label>
+                <div class="d-flex flex-wrap gap-1">
+                  <button type="button" class="btn btn-outline-warning btn-sm py-0 px-2" id="btnGeocodeAddress" style="font-size:.75rem;">
+                    <i class="bi bi-search me-1"></i>Buscar endereço
+                  </button>
+                  <button type="button" class="btn btn-outline-light btn-sm py-0 px-2" id="btnUseGps" style="font-size:.75rem;">
+                    <i class="bi bi-crosshair me-1"></i>Usar GPS atual
+                  </button>
+                  <a href="#" target="_blank" rel="noopener" class="btn btn-outline-info btn-sm py-0 px-2" id="btnOpenGoogleMaps" style="font-size:.75rem;">
+                    <i class="bi bi-map me-1"></i>Abrir no Google Maps
+                  </a>
+                </div>
+              </div>
+
+              <div class="input-group input-group-sm mb-2">
+                <span class="input-group-text bg-dark text-secondary border-secondary"><i class="bi bi-link-45deg"></i></span>
+                <input type="text" id="gmapsLinkInput" class="form-control" placeholder="Ou cole aqui um link do Google Maps (ex.: https://www.google.com/maps/@-20.29,-40.29,17z) ou coordenadas">
+                <button type="button" class="btn btn-outline-warning" id="btnParseGmaps">Aplicar</button>
+              </div>
+
+              <div id="luxorMapPicker" style="height:340px;width:100%;border-radius:6px;overflow:hidden;border:1px solid rgba(200,164,93,0.3);background:#121218;"></div>
+              <div class="d-flex justify-content-between align-items-center mt-2">
+                <small class="text-secondary" id="mapStatusText">Clique em qualquer ponto do mapa ou arraste o marcador para definir a posição exata.</small>
+                <button type="button" class="btn btn-link btn-sm text-danger p-0 text-decoration-none" id="btnClearCoords" style="font-size:.74rem;">Limpar coordenadas</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -354,3 +388,240 @@ $selectedFeatures = $isEdit ? ($property['feature_ids'] ?? []) : [];
     </div>
   </div>
 </div>
+
+<?php $gmapsKey = trim((string) ($googleMapsApiKey ?? '')); ?>
+<?php if ($gmapsKey === ''): ?>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<?php endif; ?>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const mapEl = document.getElementById('luxorMapPicker');
+  const latInput = document.getElementById('prop_latitude');
+  const lngInput = document.getElementById('prop_longitude');
+  const statusEl = document.getElementById('mapStatusText');
+  const openBtn = document.getElementById('btnOpenGoogleMaps');
+  const geocodeBtn = document.getElementById('btnGeocodeAddress');
+  const gpsBtn = document.getElementById('btnUseGps');
+  const parseBtn = document.getElementById('btnParseGmaps');
+  const clearBtn = document.getElementById('btnClearCoords');
+  const linkInput = document.getElementById('gmapsLinkInput');
+  if (!mapEl || !latInput || !lngInput) return;
+
+  const defaultLat = -20.2976; // Vitória / ES
+  const defaultLng = -40.2925;
+  const initLat = parseFloat(latInput.value);
+  const initLng = parseFloat(lngInput.value);
+  const hasInit = !isNaN(initLat) && !isNaN(initLng);
+  const startLat = hasInit ? initLat : defaultLat;
+  const startLng = hasInit ? initLng : defaultLng;
+
+  let setMarkerPos = function () {};
+
+  function updateInputs(lat, lng, msg) {
+    latInput.value = Number(lat).toFixed(7);
+    lngInput.value = Number(lng).toFixed(7);
+    updateOpenLink(lat, lng);
+    if (statusEl && msg) statusEl.textContent = msg;
+  }
+
+  function updateOpenLink(lat, lng) {
+    if (!openBtn) return;
+    if (!isNaN(lat) && !isNaN(lng)) {
+      openBtn.href = 'https://www.google.com/maps?q=' + encodeURIComponent(lat + ',' + lng);
+      openBtn.classList.remove('disabled');
+    } else {
+      openBtn.href = 'https://www.google.com/maps/@-20.2976,-40.2925,13z';
+    }
+  }
+  updateOpenLink(hasInit ? initLat : NaN, hasInit ? initLng : NaN);
+
+  const gmapsKey = <?= json_encode($gmapsKey, JSON_UNESCAPED_UNICODE) ?>;
+
+  if (gmapsKey) {
+    // Modo Google Maps JavaScript API oficial (quando chave cadastrada nas Configurações)
+    window.initLuxorGoogleMap = function () {
+      const center = { lat: startLat, lng: startLng };
+      const map = new google.maps.Map(mapEl, {
+        center: center,
+        zoom: hasInit ? 16 : 12,
+        mapTypeId: 'roadmap',
+        streetViewControl: true,
+        mapTypeControl: true
+      });
+      const marker = new google.maps.Marker({
+        position: center,
+        map: hasInit ? map : null,
+        draggable: true
+      });
+
+      setMarkerPos = function (lat, lng, zoom) {
+        const pos = { lat: Number(lat), lng: Number(lng) };
+        marker.setPosition(pos);
+        marker.setMap(map);
+        map.panTo(pos);
+        if (zoom) map.setZoom(zoom);
+      };
+
+      map.addListener('click', function (ev) {
+        const lat = ev.latLng.lat(), lng = ev.latLng.lng();
+        setMarkerPos(lat, lng);
+        updateInputs(lat, lng, 'Localização marcada no mapa.');
+      });
+      marker.addListener('dragend', function () {
+        const pos = marker.getPosition();
+        updateInputs(pos.lat(), pos.lng(), 'Marcador reposicionado.');
+      });
+    };
+    const s = document.createElement('script');
+    s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(gmapsKey) + '&callback=initLuxorGoogleMap';
+    s.async = true;
+    document.head.appendChild(s);
+  } else if (typeof L !== 'undefined') {
+    // Modo Mapa Interativo Gratuito com camadas Google Ruas / Satélite Híbrido / OpenStreetMap
+    const googleStreets = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+      maxZoom: 20, attribution: 'Google Maps'
+    });
+    const googleHybrid = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+      maxZoom: 20, attribution: 'Google Satélite'
+    });
+    const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; OpenStreetMap'
+    });
+
+    const map = L.map(mapEl, {
+      center: [startLat, startLng],
+      zoom: hasInit ? 16 : 12,
+      layers: [googleStreets]
+    });
+
+    L.control.layers({
+      'Mapa (Google)': googleStreets,
+      'Satélite': googleHybrid,
+      'OpenStreetMap': osmLayer
+    }).addTo(map);
+
+    let marker = null;
+
+    setMarkerPos = function (lat, lng, zoom) {
+      const pos = [Number(lat), Number(lng)];
+      if (!marker) {
+        marker = L.marker(pos, { draggable: true }).addTo(map);
+        marker.on('dragend', function () {
+          const p = marker.getLatLng();
+          updateInputs(p.lat, p.lng, 'Marcador reposicionado.');
+        });
+      } else {
+        marker.setLatLng(pos);
+      }
+      map.setView(pos, zoom || Math.max(map.getZoom(), 15));
+    };
+
+    if (hasInit) {
+      setMarkerPos(initLat, initLng, 16);
+    }
+
+    map.on('click', function (e) {
+      setMarkerPos(e.latlng.lat, e.latlng.lng);
+      updateInputs(e.latlng.lat, e.latlng.lng, 'Localização marcada com sucesso.');
+    });
+  }
+
+  // Sincroniza quando o usuário digita manualmente
+  function syncFromInputs() {
+    const la = parseFloat(latInput.value);
+    const lo = parseFloat(lngInput.value);
+    if (!isNaN(la) && !isNaN(lo)) {
+      setMarkerPos(la, lo, 16);
+      updateOpenLink(la, lo);
+    }
+  }
+  latInput.addEventListener('change', syncFromInputs);
+  lngInput.addEventListener('change', syncFromInputs);
+
+  // Colar link do Google Maps ou coordenadas "lat, lng"
+  if (parseBtn && linkInput) {
+    parseBtn.addEventListener('click', function () {
+      const txt = linkInput.value.trim();
+      if (!txt) return;
+      let match = txt.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)
+        || txt.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)
+        || txt.match(/[?&](?:q|ll)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/)
+        || txt.match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
+      if (match) {
+        const la = parseFloat(match[1]);
+        const lo = parseFloat(match[2]);
+        setMarkerPos(la, lo, 17);
+        updateInputs(la, lo, 'Coordenadas extraídas do link do Google Maps!');
+      } else if (statusEl) {
+        statusEl.textContent = 'Não foi possível extrair coordenadas deste texto. Abra o ponto no Google Maps e copie a URL completa da barra de endereço.';
+      }
+    });
+  }
+
+  // Buscar endereço digitado no formulário
+  if (geocodeBtn) {
+    geocodeBtn.addEventListener('click', async function () {
+      const addr = document.querySelector('input[name="address"]')?.value || '';
+      const num = document.querySelector('input[name="address_number"]')?.value || '';
+      const zip = document.querySelector('input[name="zipcode"]')?.value || '';
+      const citySel = document.querySelector('select[name="city_id"]');
+      const neighSel = document.querySelector('select[name="neighborhood_id"]');
+      const cityTxt = citySel && citySel.selectedIndex > 0 ? citySel.options[citySel.selectedIndex].text : '';
+      const neighTxt = neighSel && neighSel.selectedIndex > 0 ? neighSel.options[neighSel.selectedIndex].text.replace(/\s*\([^)]*\)/, '') : '';
+
+      const query = [addr, num, neighTxt, cityTxt, zip, 'Brasil'].filter(Boolean).join(', ');
+      if (!query || query === 'Brasil') {
+        if (statusEl) statusEl.textContent = 'Preencha ao menos a cidade, bairro ou endereço para buscar no mapa.';
+        return;
+      }
+      if (statusEl) statusEl.textContent = 'Buscando endereço no mapa...';
+      try {
+        const res = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(query));
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          const la = parseFloat(data[0].lat);
+          const lo = parseFloat(data[0].lon);
+          setMarkerPos(la, lo, 16);
+          updateInputs(la, lo, 'Endereço localizado! Ajuste o pino arrastando se necessário.');
+        } else if (statusEl) {
+          statusEl.textContent = 'Endereço exato não encontrado. Clique diretamente no mapa ou cole o link do Google Maps.';
+        }
+      } catch (e) {
+        if (statusEl) statusEl.textContent = 'Não foi possível consultar o endereço agora. Marque manualmente no mapa.';
+      }
+    });
+  }
+
+  // Usar GPS do iPhone / Navegador
+  if (gpsBtn) {
+    gpsBtn.addEventListener('click', function () {
+      if (!navigator.geolocation) {
+        if (statusEl) statusEl.textContent = 'Geolocalização não suportada neste navegador.';
+        return;
+      }
+      if (statusEl) statusEl.textContent = 'Obtendo sua localização GPS...';
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          setMarkerPos(pos.coords.latitude, pos.coords.longitude, 17);
+          updateInputs(pos.coords.latitude, pos.coords.longitude, 'Localização GPS atual marcada com sucesso!');
+        },
+        function () {
+          if (statusEl) statusEl.textContent = 'Permissão de GPS negada ou indisponível.';
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
+  }
+
+  // Limpar coordenadas
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      latInput.value = '';
+      lngInput.value = '';
+      if (statusEl) statusEl.textContent = 'Coordenadas removidas.';
+    });
+  }
+});
+</script>
