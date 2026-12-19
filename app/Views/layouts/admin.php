@@ -11,15 +11,21 @@ use App\Core\Auth;
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title><?= e($pageTitle ?? 'Painel Administrativo') ?> | LUXOR Admin</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
+  <meta name="theme-color" content="#09090c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LUXOR CRM">
+  <link rel="manifest" href="<?= asset('/admin-manifest.webmanifest') ?>">
+  <link rel="apple-touch-icon" sizes="180x180" href="<?= asset('/assets/img/app-icon-180.png') ?>">
   <link rel="icon" type="image/png" href="<?= asset('/assets/img/favicon.png') ?>">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="<?= asset('/assets/css/admin.css') ?>" rel="stylesheet">
+  <link href="<?= asset('/assets/css/admin.css') ?>?v=202604" rel="stylesheet">
 </head>
 <body class="luxor-admin-body">
   <div class="admin-wrapper">
@@ -127,6 +133,15 @@ use App\Core\Auth;
       </header>
 
       <main class="admin-content">
+        <!-- Dica de Instalação PWA no iPhone (exibida apenas no iOS Safari antes de instalar) -->
+        <div id="iosInstallHint" class="alert alert-dark border border-warning border-opacity-50 d-none align-items-center justify-content-between gap-2 py-2 small mb-3">
+          <div>
+            <i class="bi bi-phone text-warning me-1"></i>
+            <strong>Instalar App no iPhone:</strong> toque em <i class="bi bi-box-arrow-up text-warning"></i> <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.
+          </div>
+          <button type="button" class="btn-close btn-close-white btn-sm" id="dismissIosHint" aria-label="Fechar"></button>
+        </div>
+
         <?php if (!empty($authUser['uses_default_password'])): ?>
           <div class="alert alert-warning d-flex justify-content-between align-items-center flex-wrap gap-2">
             <div>
@@ -154,8 +169,31 @@ use App\Core\Auth;
     </div>
   </div>
 
+  <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop"></div>
+
+  <!-- Tab Bar Nativa Mobile (iPhone / Smartphones) -->
+  <nav class="admin-mobile-tabbar d-lg-none" aria-label="Navegação rápida mobile">
+    <a href="<?= url('/admin') ?>" class="<?= $currentPath === '/admin' ? 'active' : '' ?>">
+      <i class="bi bi-speedometer2"></i><span>Início</span>
+    </a>
+    <a href="<?= url('/admin/crm') ?>" class="<?= str_starts_with($currentPath, '/admin/crm') ? 'active' : '' ?>">
+      <i class="bi bi-kanban"></i><span>CRM</span>
+    </a>
+    <a href="<?= url('/admin/imoveis') ?>" class="<?= str_starts_with($currentPath, '/admin/imoveis') ? 'active' : '' ?>">
+      <i class="bi bi-buildings"></i><span>Imóveis</span>
+    </a>
+    <?php if (Auth::can('crm.create')): ?>
+    <a href="<?= url('/admin/crm/leads/novo') ?>">
+      <i class="bi bi-plus-circle-fill text-warning"></i><span>+ Lead</span>
+    </a>
+    <?php endif; ?>
+    <button type="button" id="adminTabbarMenuBtn">
+      <i class="bi bi-grid"></i><span>Menu</span>
+    </button>
+  </nav>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-  <script src="<?= asset('/assets/js/admin.js') ?>"></script>
+  <script src="<?= asset('/assets/js/admin.js') ?>?v=202604"></script>
 </body>
 </html>

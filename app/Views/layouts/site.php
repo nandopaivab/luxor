@@ -33,11 +33,17 @@ $metaPixel = trim((string) ($settings['meta_pixel_id'] ?? ''));
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title><?= e($seoTitle) ?></title>
   <meta name="description" content="<?= e($seoDesc) ?>">
   <meta name="robots" content="<?= e($seoRobots) ?>">
   <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
+  <meta name="theme-color" content="#070709">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LUXOR">
+  <link rel="manifest" href="<?= asset('/manifest.webmanifest') ?>">
+  <link rel="apple-touch-icon" sizes="180x180" href="<?= asset('/assets/img/app-icon-180.png') ?>">
   <link rel="canonical" href="<?= e($seoCanonical) ?>">
   <link rel="icon" type="image/png" href="<?= asset('/assets/img/favicon.png') ?>">
 
@@ -319,5 +325,6 @@ $metaPixel = trim((string) ($settings['meta_pixel_id'] ?? ''));
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="<?= asset('/assets/js/site.js') ?>"></script>
+  <script>if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }</script>
 </body>
 </html>

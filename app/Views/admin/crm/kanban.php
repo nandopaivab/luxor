@@ -130,6 +130,17 @@ use App\Core\Auth;
                 <?php endif; ?>
               </div>
             </div>
+
+            <!-- Seletor rápido por toque no iPhone/Mobile -->
+            <div class="mt-2 d-lg-none">
+              <select class="form-select form-select-sm kanban-mobile-stage" data-lead-id="<?= (int) $lead['id'] ?>" aria-label="Mover etapa">
+                <?php foreach ($statuses as $optSt): ?>
+                  <option value="<?= (int) $optSt['id'] ?>" <?= (int) $lead['status_id'] === (int) $optSt['id'] ? 'selected' : '' ?>>
+                    Etapa: <?= e($optSt['name']) ?>
+                  </option>
+                <?php endforeach; ?>
+              </select>
+            </div>
           </div>
         <?php endforeach; ?>
       </div>

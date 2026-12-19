@@ -241,13 +241,71 @@ body.luxor-admin-body {
   border-left: 3px solid #ef4444;
 }
 
+.admin-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1045;
+}
+.admin-sidebar-backdrop.show { display: block; }
+
+/* Tab Bar Nativa Mobile (iPhone / PWA Standalone) */
+.admin-mobile-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1040;
+  background: rgba(9, 9, 12, 0.96);
+  backdrop-filter: blur(18px);
+  border-top: 1px solid var(--adm-border);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0.45rem 0.25rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+}
+
+.admin-mobile-tabbar a,
+.admin-mobile-tabbar button {
+  flex: 1;
+  background: none;
+  border: 0;
+  color: var(--adm-muted);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.66rem;
+  font-weight: 500;
+  padding: 0.25rem 0;
+}
+
+.admin-mobile-tabbar a i,
+.admin-mobile-tabbar button i {
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+
+.admin-mobile-tabbar a.active {
+  color: var(--adm-gold-light);
+}
+
 @media (max-width: 991.98px) {
+  .admin-topbar {
+    padding-top: calc(0.85rem + env(safe-area-inset-top, 0px));
+  }
+  .admin-content {
+    padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+  }
   .admin-sidebar {
     position: fixed;
     left: -270px;
     top: 0;
     bottom: 0;
     z-index: 1050;
+    padding-top: env(safe-area-inset-top, 0px);
     transition: left 0.25s ease;
   }
   .admin-sidebar.open {

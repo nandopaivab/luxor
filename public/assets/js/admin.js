@@ -4,14 +4,76 @@
 (function () {
   'use strict';
 
-  // Toggle sidebar mobile
-  const sidebarToggle = document.getElementById('adminSidebarToggle');
-  const sidebar = document.getElementById('adminSidebar');
-  if (sidebarToggle && sidebar) {
-    sidebarToggle.addEventListener('click', function () {
-      sidebar.classList.toggle('open');
+  // Registra Service Worker PWA
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
     });
   }
+
+  // Toggle sidebar mobile + Tab Bar + Backdrop
+  const sidebarToggle = document.getElementById('adminSidebarToggle');
+  const tabbarMenuBtn = document.getElementById('adminTabbarMenuBtn');
+  const sidebar = document.getElementById('adminSidebar');
+  const backdrop = document.getElementById('adminSidebarBackdrop');
+
+  function toggleSidebar() {
+    if (!sidebar) return;
+    const isOpen = sidebar.classList.toggle('open');
+    if (backdrop) backdrop.classList.toggle('show', isOpen);
+  }
+
+  if (sidebarToggle) sidebarToggle.addEventListener('click', toggleSidebar);
+  if (tabbarMenuBtn) tabbarMenuBtn.addEventListener('click', toggleSidebar);
+  if (backdrop) backdrop.addEventListener('click', toggleSidebar);
+
+  // Dica de instalação PWA no Safari do iPhone (quando ainda não instalado)
+  const iosHint = document.getElementById('iosInstallHint');
+  const dismissIosHint = document.getElementById('dismissIosHint');
+  const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+  const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  if (iosHint && isIos && !isStandalone) {
+    let dismissed = false;
+    try { dismissed = localStorage.getItem('luxor_ios_hint_v1') === '1'; } catch (e) {}
+    if (!dismissed) {
+      iosHint.classList.remove('d-none');
+      iosHint.classList.add('d-flex');
+    }
+  }
+  if (dismissIosHint && iosHint) {
+    dismissIosHint.addEventListener('click', function () {
+      iosHint.classList.add('d-none');
+      iosHint.classList.remove('d-flex');
+      try { localStorage.setItem('luxor_ios_hint_v1', '1'); } catch (e) {}
+    });
+  }
+
+  // Seletor rápido de etapa no Kanban Mobile (iPhone Touch)
+  document.querySelectorAll('.kanban-mobile-stage').forEach(function (sel) {
+    sel.addEventListener('change', async function () {
+      const leadId = sel.getAttribute('data-lead-id');
+      const newStatusId = parseInt(sel.value, 10);
+      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
+      if (!leadId || !newStatusId) return;
+
+      try {
+        const res = await fetch('/admin/crm/leads/' + encodeURIComponent(leadId) + '/stage', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken
+          },
+          body: JSON.stringify({ status_id: newStatusId })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.message || 'Erro ao mover lead.');
+        showAdminToast('Etapa atualizada! Recarregando funil...');
+        setTimeout(function () { window.location.reload(); }, 650);
+      } catch (err) {
+        alert(err.message || 'Não foi possível atualizar a etapa.');
+      }
+    });
+  });
 
   // Kanban Drag-and-Drop com persistência AJAX + CSRF
   const kanbanBoard = document.getElementById('luxorKanbanBoard');

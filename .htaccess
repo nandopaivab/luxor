@@ -14,8 +14,9 @@ ServerSignature Off
     RewriteRule ^(app|config|database|docs|scripts|storage|tests)(/|$) - [F,L,NC]
     RewriteRule ^(\.env|\.git|composer\.(json|lock)) - [F,L,NC]
 
-    # Encaminha arquivos estáticos de /assets e /uploads para /public
-    RewriteCond %{REQUEST_URI} ^/(assets|uploads)/
+    # Encaminha arquivos estáticos e PWA de /assets, /uploads, manifest e sw.js para /public
+    RewriteCond %{REQUEST_URI} ^/(assets|uploads)/ [OR]
+    RewriteCond %{REQUEST_URI} ^/(manifest\.webmanifest|admin-manifest\.webmanifest|sw\.js|offline\.html)$
     RewriteRule ^(.*)$ public/$1 [L]
 
     # Encaminha todas as demais requisições para o Front Controller em public/index.php
