@@ -16,7 +16,7 @@
 <body class="luxor-admin-body d-flex align-items-center justify-content-center min-vh-100 p-3">
   <div class="admin-card p-4 p-md-5 w-100" style="max-width:430px;">
     <div class="text-center mb-4">
-      <img src="<?= asset('/assets/img/logo4.png') ?>" alt="Luxor" height="72" class="mb-3">
+      <img src="<?= asset('/assets/img/logo-full.png') ?>" alt="Luxor" height="82" class="mb-3">
       <h1 class="h4 text-white mb-1">Painel Administrativo & CRM</h1>
       <p class="small text-secondary mb-0">LUXOR — Negócios Imobiliários</p>
     </div>

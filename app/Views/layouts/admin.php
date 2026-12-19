@@ -26,10 +26,10 @@ use App\Core\Auth;
     <!-- Sidebar -->
     <aside class="admin-sidebar" id="adminSidebar">
       <div class="admin-brand">
-        <img src="<?= asset('/assets/img/logo4.png') ?>" alt="Luxor">
+        <img src="<?= asset('/assets/img/logo-symbol.png') ?>" alt="Luxor" style="height:34px;width:auto;">
         <div class="lh-1">
-          <div class="fw-bold text-white" style="letter-spacing:.12em;">LUXOR</div>
-          <small style="color:var(--adm-gold);font-size:.66rem;letter-spacing:.16em;">PAINEL & CRM</small>
+          <div class="fw-bold text-white" style="letter-spacing:.18em;">LUXOR</div>
+          <small style="color:var(--adm-gold);font-size:.64rem;letter-spacing:.16em;">PAINEL & CRM</small>
         </div>
       </div>
 

@@ -63,7 +63,7 @@ $metaPixel = trim((string) ($settings['meta_pixel_id'] ?? ''));
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="<?= asset('/assets/css/luxor.css') ?>?v=202602" rel="stylesheet">
+  <link href="<?= asset('/assets/css/luxor.css') ?>?v=202603" rel="stylesheet">
 
   <?php foreach ($schemas as $schema): ?>
   <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
@@ -91,7 +91,8 @@ $metaPixel = trim((string) ($settings['meta_pixel_id'] ?? ''));
   <header class="lx-header">
     <div class="container lx-header-inner">
       <a class="lx-brand" href="<?= url('/') ?>" title="<?= e($companyName) ?>">
-        <img src="<?= asset('/assets/img/logo4.png') ?>" alt="<?= e($companyName) ?> — Logomarca Oficial" width="50" height="50">
+        <img src="<?= asset('/assets/img/logo-symbol.png') ?>" alt="<?= e($companyName) ?> — Emblema Oficial" class="lx-brand-mark" width="66" height="44">
+        <span class="lx-brand-divider" aria-hidden="true"></span>
         <span class="lx-brand-text">
           <span class="lx-brand-title">LUXOR</span>
           <span class="lx-brand-sub">Negócios Imobiliários</span>
@@ -180,7 +181,8 @@ $metaPixel = trim((string) ($settings['meta_pixel_id'] ?? ''));
       <div class="row g-5">
         <div class="col-lg-4">
           <div class="d-flex align-items-center gap-3 mb-3">
-            <img src="<?= asset('/assets/img/logo4.png') ?>" alt="<?= e($companyName) ?>" height="54" loading="lazy">
+            <img src="<?= asset('/assets/img/logo-symbol.png') ?>" alt="<?= e($companyName) ?>" class="lx-brand-mark" style="height:46px;" loading="lazy">
+            <span class="lx-brand-divider" aria-hidden="true"></span>
             <div class="lx-brand-text">
               <span class="lx-brand-title">LUXOR</span>
               <span class="lx-brand-sub">Negócios Imobiliários</span>
