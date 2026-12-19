@@ -1,2 +1,12 @@
 .DS_Store
-Thumbs.db
+.env
+storage/logs/*.log
+storage/backups/*.sql
+storage/cache/*
+storage/sessions/*
+storage/database.sqlite
+!storage/logs/.gitkeep
+!storage/backups/.gitkeep
+!storage/cache/.gitkeep
+!storage/sessions/.gitkeep
+vendor/

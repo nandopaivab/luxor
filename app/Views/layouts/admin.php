@@ -1,0 +1,161 @@
+<?php
+use App\Core\Auth;
+
+/** @var array $authUser */
+/** @var array $flashes */
+/** @var string $content */
+/** @var string $pageTitle */
+/** @var string $currentPath */
+?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><?= e($pageTitle ?? 'Painel Administrativo') ?> | LUXOR Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
+  <link rel="icon" type="image/png" href="<?= asset('/assets/img/favicon.png') ?>">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="<?= asset('/assets/css/admin.css') ?>" rel="stylesheet">
+</head>
+<body class="luxor-admin-body">
+  <div class="admin-wrapper">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-brand">
+        <img src="<?= asset('/assets/img/logo4.png') ?>" alt="Luxor">
+        <div class="lh-1">
+          <div class="fw-bold text-white" style="letter-spacing:.12em;">LUXOR</div>
+          <small style="color:var(--adm-gold);font-size:.66rem;letter-spacing:.16em;">PAINEL & CRM</small>
+        </div>
+      </div>
+
+      <nav class="admin-nav">
+        <div class="admin-nav-label">Principal</div>
+        <a href="<?= url('/admin') ?>" class="nav-link <?= $currentPath === '/admin' ? 'active' : '' ?>">
+          <i class="bi bi-speedometer2"></i> Indicadores
+        </a>
+
+        <?php if (Auth::can('properties.view')): ?>
+        <div class="admin-nav-label">Imóveis</div>
+        <a href="<?= url('/admin/imoveis') ?>" class="nav-link <?= str_starts_with($currentPath, '/admin/imoveis') ? 'active' : '' ?>">
+          <i class="bi bi-buildings"></i> Gerenciar Imóveis
+        </a>
+        <?php endif; ?>
+
+        <?php if (Auth::can('crm.view_all') || Auth::can('crm.view_own')): ?>
+        <div class="admin-nav-label">CRM & Leads</div>
+        <a href="<?= url('/admin/crm') ?>" class="nav-link <?= $currentPath === '/admin/crm' ? 'active' : '' ?>">
+          <i class="bi bi-kanban"></i> Funil Kanban
+        </a>
+        <a href="<?= url('/admin/crm/lista') ?>" class="nav-link <?= str_starts_with($currentPath, '/admin/crm/lista') || str_starts_with($currentPath, '/admin/crm/leads') ? 'active' : '' ?>">
+          <i class="bi bi-people"></i> Lista de Leads
+        </a>
+        <?php endif; ?>
+
+        <?php if (Auth::can('reports.view')): ?>
+        <div class="admin-nav-label">Inteligência</div>
+        <a href="<?= url('/admin/relatorios') ?>" class="nav-link <?= str_starts_with($currentPath, '/admin/relatorios') ? 'active' : '' ?>">
+          <i class="bi bi-bar-chart-line"></i> Relatórios & Exportação
+        </a>
+        <?php endif; ?>
+
+        <?php if (Auth::can('pages.manage') || Auth::can('users.manage') || Auth::can('settings.manage')): ?>
+        <div class="admin-nav-label">Administração</div>
+        <?php endif; ?>
+
+        <?php if (Auth::can('pages.manage')): ?>
+        <a href="<?= url('/admin/paginas') ?>" class="nav-link <?= str_starts_with($currentPath, '/admin/paginas') ? 'active' : '' ?>">
+          <i class="bi bi-file-earmark-richtext"></i> Páginas, SEO & 301
+        </a>
+        <?php endif; ?>
+
+        <?php if (Auth::can('users.manage')): ?>
+        <a href="<?= url('/admin/usuarios') ?>" class="nav-link <?= str_starts_with($currentPath, '/admin/usuarios') ? 'active' : '' ?>">
+          <i class="bi bi-person-badge"></i> Usuários & Corretores
+        </a>
+        <?php endif; ?>
+
+        <?php if (Auth::can('logs.view')): ?>
+        <a href="<?= url('/admin/logs') ?>" class="nav-link <?= str_starts_with($currentPath, '/admin/logs') ? 'active' : '' ?>">
+          <i class="bi bi-journal-text"></i> Logs de Auditoria
+        </a>
+        <?php endif; ?>
+
+        <?php if (Auth::can('settings.manage')): ?>
+        <a href="<?= url('/admin/configuracoes') ?>" class="nav-link <?= str_starts_with($currentPath, '/admin/configuracoes') ? 'active' : '' ?>">
+          <i class="bi bi-gear"></i> Configurações & Backup
+        </a>
+        <?php endif; ?>
+      </nav>
+
+      <div class="p-3 border-top" style="border-color:var(--adm-border) !important;">
+        <a href="<?= url('/') ?>" target="_blank" class="btn btn-outline-light btn-sm w-100 mb-2">
+          <i class="bi bi-box-arrow-up-right me-1"></i>Ver Site Público
+        </a>
+        <form action="<?= url('/admin/logout') ?>" method="POST">
+          <?= csrf_field() ?>
+          <button type="submit" class="btn btn-outline-danger btn-sm w-100">
+            <i class="bi bi-box-arrow-right me-1"></i>Sair
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" id="adminSidebarToggle">
+            <i class="bi bi-list"></i>
+          </button>
+          <h1 class="h5 mb-0 text-white fw-semibold"><?= e($pageTitle ?? 'Painel Luxor') ?></h1>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <div class="text-end d-none sm-block d-sm-block">
+            <div class="small fw-semibold text-white lh-1"><?= e($authUser['name'] ?? '') ?></div>
+            <small style="color:var(--adm-gold);"><?= e($authUser['role_name'] ?? '') ?></small>
+          </div>
+          <a href="<?= url('/admin/minha-senha') ?>" class="btn btn-outline-warning btn-sm" title="Alterar minha senha">
+            <i class="bi bi-key"></i>
+          </a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <?php if (!empty($authUser['uses_default_password'])): ?>
+          <div class="alert alert-warning d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <i class="bi bi-shield-exclamation me-2"></i>
+              <strong>Alerta de Segurança:</strong> Você está utilizando a senha inicial de implantação. Altere sua senha agora mesmo antes de publicar em produção.
+            </div>
+            <a href="<?= url('/admin/minha-senha') ?>" class="btn btn-dark btn-sm">Alterar Senha Agora</a>
+          </div>
+        <?php endif; ?>
+
+        <?php if (!empty($flashes)): ?>
+          <?php foreach ($flashes as $type => $messages): ?>
+            <?php $bsType = $type === 'error' ? 'danger' : $type; ?>
+            <?php foreach ($messages as $msg): ?>
+              <div class="alert alert-<?= e($bsType) ?> alert-dismissible fade show py-2" role="alert">
+                <?= e($msg) ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+              </div>
+            <?php endforeach; ?>
+          <?php endforeach; ?>
+        <?php endif; ?>
+
+        <?= $content ?>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="<?= asset('/assets/js/admin.js') ?>"></script>
+</body>
+</html>

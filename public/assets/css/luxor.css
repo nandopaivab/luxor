@@ -1,0 +1,744 @@
+/* ==========================================================================
+   LUXOR — NEGÓCIOS IMOBILIÁRIOS | DESIGN SYSTEM ALTO PADRÃO
+   Paleta: Preto (#0A0A0D), Grafite (#141418 / #1C1C22), Dourado Champagne (#C8A45D),
+   Branco (#F8F6F2) e Areia (#D6CEC2 / #9E9689)
+   ========================================================================== */
+
+:root {
+  --luxor-black: #0a0a0d;
+  --luxor-graphite: #141418;
+  --luxor-graphite-2: #1c1c22;
+  --luxor-graphite-3: #26262f;
+  --luxor-gold: #c8a45d;
+  --luxor-gold-light: #e2c78a;
+  --luxor-gold-dark: #9c7b3b;
+  --luxor-white: #f8f6f2;
+  --luxor-sand: #d6cec2;
+  --luxor-muted: #9e9689;
+  --luxor-border: rgba(200, 164, 93, 0.18);
+  --luxor-border-strong: rgba(200, 164, 93, 0.42);
+  --luxor-radius: 6px;
+  --luxor-font-serif: 'Cormorant Garamond', Georgia, serif;
+  --luxor-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.luxor-body {
+  background-color: var(--luxor-black);
+  color: var(--luxor-white);
+  font-family: var(--luxor-font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: var(--luxor-font-serif);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--luxor-white);
+}
+
+a {
+  color: var(--luxor-gold);
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+a:hover {
+  color: var(--luxor-gold-light);
+}
+
+.text-gold { color: var(--luxor-gold) !important; }
+.text-sand { color: var(--luxor-sand) !important; }
+.text-muted-luxor { color: var(--luxor-muted) !important; }
+.bg-graphite { background-color: var(--luxor-graphite) !important; }
+.bg-graphite-2 { background-color: var(--luxor-graphite-2) !important; }
+.border-gold { border-color: var(--luxor-border) !important; }
+
+/* Eyebrow / Kicker */
+.luxor-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--luxor-gold);
+  margin-bottom: 0.85rem;
+}
+
+.luxor-kicker::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--luxor-gold);
+}
+
+/* Botões */
+.btn-luxor-gold {
+  background: linear-gradient(135deg, var(--luxor-gold) 0%, var(--luxor-gold-light) 100%);
+  color: #0a0a0d !important;
+  border: 1px solid var(--luxor-gold);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.7rem;
+  border-radius: var(--luxor-radius);
+  transition: all 0.25s ease;
+}
+
+.btn-luxor-gold:hover {
+  background: linear-gradient(135deg, var(--luxor-gold-light) 0%, var(--luxor-gold) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(200, 164, 93, 0.24);
+  color: #0a0a0d !important;
+}
+
+.btn-luxor-outline {
+  background: transparent;
+  color: var(--luxor-white) !important;
+  border: 1px solid var(--luxor-border-strong);
+  font-weight: 500;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.78rem 1.6rem;
+  border-radius: var(--luxor-radius);
+  transition: all 0.25s ease;
+}
+
+.btn-luxor-outline:hover {
+  border-color: var(--luxor-gold);
+  background: rgba(200, 164, 93, 0.1);
+  color: var(--luxor-gold-light) !important;
+}
+
+.btn-luxor-whatsapp {
+  background: #1b8f4b;
+  color: #ffffff !important;
+  border: 1px solid #22a85a;
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.78rem 1.5rem;
+  border-radius: var(--luxor-radius);
+  transition: all 0.25s ease;
+}
+
+.btn-luxor-whatsapp:hover {
+  background: #20a758;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Barra superior & Header */
+.luxor-topbar {
+  background: #060608;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.78rem;
+  color: var(--luxor-sand);
+  padding: 0.45rem 0;
+}
+
+.luxor-topbar a {
+  color: var(--luxor-sand);
+}
+
+.luxor-topbar a:hover {
+  color: var(--luxor-gold-light);
+}
+
+.luxor-navbar {
+  background: rgba(10, 10, 13, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--luxor-border);
+  padding: 0.7rem 0;
+}
+
+.luxor-navbar .navbar-brand img {
+  height: 62px;
+  width: auto;
+  object-fit: contain;
+}
+
+.luxor-navbar .nav-link {
+  color: var(--luxor-sand) !important;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.55rem 0.9rem !important;
+  position: relative;
+}
+
+.luxor-navbar .nav-link:hover,
+.luxor-navbar .nav-link.active {
+  color: var(--luxor-gold-light) !important;
+}
+
+.luxor-navbar .nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.15rem;
+  height: 1.5px;
+  background: var(--luxor-gold);
+}
+
+/* Hero Banner */
+.luxor-hero {
+  position: relative;
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+  padding: 5.5rem 0 4.5rem;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.luxor-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 13, 0.9) 0%,
+    rgba(10, 10, 13, 0.68) 52%,
+    rgba(10, 10, 13, 0.45) 100%
+  );
+}
+
+.luxor-hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 140px;
+  background: linear-gradient(to top, var(--luxor-black), transparent);
+}
+
+.luxor-hero > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.luxor-hero-title {
+  font-size: clamp(2.5rem, 5vw, 4.35rem);
+  line-height: 1.08;
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+}
+
+.luxor-hero-lead {
+  font-size: 1.06rem;
+  color: var(--luxor-sand);
+  max-width: 600px;
+  margin-bottom: 2rem;
+}
+
+/* Caixa de Pesquisa */
+.luxor-search-box {
+  background: rgba(20, 20, 24, 0.92);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--luxor-border-strong);
+  border-radius: var(--luxor-radius);
+  padding: 1.4rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.luxor-form-control,
+.luxor-form-select {
+  background-color: var(--luxor-graphite-2) !important;
+  color: var(--luxor-white) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: var(--luxor-radius) !important;
+  padding: 0.72rem 0.95rem;
+  font-size: 0.9rem;
+}
+
+.luxor-form-control:focus,
+.luxor-form-select:focus {
+  border-color: var(--luxor-gold) !important;
+  box-shadow: 0 0 0 0.2rem rgba(200, 164, 93, 0.18) !important;
+}
+
+.luxor-form-control::placeholder {
+  color: var(--luxor-muted);
+}
+
+.luxor-form-select option {
+  background-color: var(--luxor-graphite);
+  color: var(--luxor-white);
+}
+
+/* Seções */
+.luxor-section {
+  padding: 5.5rem 0;
+}
+
+.luxor-section-sm {
+  padding: 3.5rem 0;
+}
+
+.luxor-page-header {
+  background: linear-gradient(180deg, var(--luxor-graphite) 0%, var(--luxor-black) 100%);
+  border-bottom: 1px solid var(--luxor-border);
+  padding: 3.5rem 0 2.5rem;
+}
+
+.luxor-breadcrumb {
+  font-size: 0.78rem;
+  color: var(--luxor-muted);
+  margin-bottom: 1rem;
+}
+
+.luxor-breadcrumb a {
+  color: var(--luxor-sand);
+}
+
+.luxor-breadcrumb .sep {
+  margin: 0 0.45rem;
+  color: var(--luxor-gold);
+}
+
+/* Card de Imóvel */
+.property-card {
+  background: var(--luxor-graphite);
+  border: 1px solid var(--luxor-border);
+  border-radius: var(--luxor-radius);
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.property-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--luxor-border-strong);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.5);
+}
+
+.property-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0f0f13;
+}
+
+.property-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.property-card:hover .property-card-media img {
+  transform: scale(1.05);
+}
+
+.property-badges {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.luxor-badge {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 3px;
+}
+
+.luxor-badge-gold {
+  background: var(--luxor-gold);
+  color: #0a0a0d;
+}
+
+.luxor-badge-dark {
+  background: rgba(10, 10, 13, 0.82);
+  color: var(--luxor-white);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.luxor-badge-demo {
+  background: #8b5cf6;
+  color: #ffffff;
+}
+
+.property-card-body {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.property-card-location {
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--luxor-gold);
+  margin-bottom: 0.35rem;
+}
+
+.property-card-title {
+  font-family: var(--luxor-font-serif);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--luxor-white);
+  margin-bottom: 0.75rem;
+}
+
+.property-card-title a {
+  color: inherit;
+}
+
+.property-card-title a:hover {
+  color: var(--luxor-gold-light);
+}
+
+.property-card-price {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--luxor-gold-light);
+  margin-bottom: 1rem;
+}
+
+.property-card-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font-size: 0.82rem;
+  color: var(--luxor-sand);
+  padding-top: 0.9rem;
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.property-card-specs span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.property-card-specs i {
+  color: var(--luxor-gold);
+}
+
+/* Cards de Diferenciais e Painéis Escuros */
+.luxor-panel {
+  background: var(--luxor-graphite);
+  border: 1px solid var(--luxor-border);
+  border-radius: var(--luxor-radius);
+  padding: 2rem;
+}
+
+.luxor-pillar-card {
+  background: var(--luxor-graphite);
+  border: 1px solid var(--luxor-border);
+  border-radius: var(--luxor-radius);
+  padding: 2rem;
+  height: 100%;
+  transition: border-color 0.25s ease;
+}
+
+.luxor-pillar-card:hover {
+  border-color: var(--luxor-border-strong);
+}
+
+.luxor-pillar-icon {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(200, 164, 93, 0.12);
+  border: 1px solid var(--luxor-border-strong);
+  color: var(--luxor-gold);
+  font-size: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Seção Captação de Proprietários */
+.owner-cta-section {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  border-top: 1px solid var(--luxor-border);
+  border-bottom: 1px solid var(--luxor-border);
+}
+
+.owner-cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(10, 10, 13, 0.95) 0%, rgba(10, 10, 13, 0.82) 55%, rgba(10, 10, 13, 0.65) 100%);
+}
+
+.owner-cta-section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Galeria de Detalhe do Imóvel */
+.property-gallery-main {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--luxor-radius);
+  overflow: hidden;
+  border: 1px solid var(--luxor-border);
+  background: #0f0f13;
+  cursor: zoom-in;
+}
+
+.property-gallery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.property-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.property-thumb {
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: all 0.2s ease;
+  padding: 0;
+  background: none;
+}
+
+.property-thumb.active,
+.property-thumb:hover {
+  opacity: 1;
+  border-color: var(--luxor-gold);
+}
+
+.property-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Conteúdo Editorial Rico */
+.luxor-prose h2 {
+  font-size: 1.95rem;
+  margin-top: 2rem;
+  margin-bottom: 0.85rem;
+  color: var(--luxor-gold-light);
+}
+
+.luxor-prose h3 {
+  font-size: 1.45rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.luxor-prose p, .luxor-prose li {
+  color: var(--luxor-sand);
+}
+
+.luxor-prose ul {
+  padding-left: 1.2rem;
+}
+
+/* Rodapé */
+.luxor-footer {
+  background: #060608;
+  border-top: 1px solid var(--luxor-border);
+  color: var(--luxor-sand);
+  padding-top: 4.5rem;
+}
+
+.luxor-footer h5 {
+  font-family: var(--luxor-font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--luxor-gold);
+  margin-bottom: 1.2rem;
+}
+
+.luxor-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.luxor-footer ul li {
+  margin-bottom: 0.55rem;
+  font-size: 0.88rem;
+}
+
+.luxor-footer ul li a {
+  color: var(--luxor-sand);
+}
+
+.luxor-footer ul li a:hover {
+  color: var(--luxor-gold-light);
+}
+
+.luxor-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1.5rem 0;
+  margin-top: 3rem;
+  font-size: 0.8rem;
+  color: var(--luxor-muted);
+}
+
+/* Widget WhatsApp Flutuante */
+.luxor-wa-widget {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1050;
+}
+
+.luxor-wa-fab {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #1b8f4b;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.luxor-wa-fab:hover {
+  transform: scale(1.06);
+  background: #21a658;
+}
+
+.luxor-wa-popup {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: 72px;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  background: var(--luxor-graphite);
+  border: 1px solid var(--luxor-border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65);
+}
+
+.luxor-wa-popup.open {
+  display: block;
+}
+
+.luxor-wa-popup-header {
+  background: #111116;
+  border-bottom: 1px solid var(--luxor-border);
+  padding: 0.95rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Banner LGPD */
+.luxor-cookie-banner {
+  position: fixed;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  max-width: 780px;
+  z-index: 1060;
+  background: rgba(16, 16, 20, 0.97);
+  border: 1px solid var(--luxor-border-strong);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  display: none;
+}
+
+.luxor-cookie-banner.show {
+  display: block;
+}
+
+/* Lightbox */
+.luxor-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(5, 5, 7, 0.94);
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.luxor-lightbox.open {
+  display: flex;
+}
+
+.luxor-lightbox img {
+  max-width: 92vw;
+  max-height: 88vh;
+  border-radius: 4px;
+  border: 1px solid var(--luxor-border);
+}
+
+/* Paginação Dark */
+.luxor-pagination .page-link {
+  background: var(--luxor-graphite);
+  border-color: var(--luxor-border);
+  color: var(--luxor-sand);
+}
+
+.luxor-pagination .page-item.active .page-link {
+  background: var(--luxor-gold);
+  border-color: var(--luxor-gold);
+  color: #0a0a0d;
+  font-weight: 600;
+}
+
+@media (max-width: 991.98px) {
+  .luxor-hero {
+    min-height: auto;
+    padding: 3.5rem 0;
+  }
+  .luxor-section {
+    padding: 3.75rem 0;
+  }
+  .luxor-navbar .navbar-brand img {
+    height: 48px;
+  }
+}

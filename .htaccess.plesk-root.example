@@ -1,0 +1,18 @@
+# ==============================================================================
+# ALTERNATIVA PARA PLESK QUANDO O DOCUMENT ROOT NÃO PODE SER ALTERADO PARA /public
+# Renomeie este arquivo para .htaccess na raiz (/httpdocs) apenas se o seu plano
+# Plesk não permitir definir "Raiz do documento" como /httpdocs/public.
+# ==============================================================================
+
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquear acesso direto a diretórios internos
+    RewriteRule ^(app|config|database|docs|scripts|storage|tests)(/|$) - [F,L,NC]
+    RewriteRule ^\.env - [F,L,NC]
+
+    # Encaminhar tudo para public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

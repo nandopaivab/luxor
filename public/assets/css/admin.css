@@ -1,0 +1,256 @@
+/* ==========================================================================
+   LUXOR ADMIN & CRM — DESIGN SYSTEM ESCURO SOFISTICADO
+   ========================================================================== */
+
+:root {
+  --adm-bg: #0e0e12;
+  --adm-surface: #16161d;
+  --adm-surface-2: #1f1f29;
+  --adm-border: rgba(200, 164, 93, 0.18);
+  --adm-gold: #c8a45d;
+  --adm-gold-light: #e2c78a;
+  --adm-text: #f3f1ec;
+  --adm-muted: #9b968e;
+}
+
+body.luxor-admin-body {
+  background: var(--adm-bg);
+  color: var(--adm-text);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+}
+
+.admin-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: #09090c;
+  border-right: 1px solid var(--adm-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-brand {
+  padding: 1.25rem 1.25rem;
+  border-bottom: 1px solid var(--adm-border);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-brand img {
+  height: 40px;
+}
+
+.admin-nav {
+  padding: 1rem 0.75rem;
+  flex: 1;
+}
+
+.admin-nav-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--adm-muted);
+  padding: 0.75rem 0.75rem 0.35rem;
+}
+
+.admin-nav .nav-link {
+  color: #cfcac0;
+  border-radius: 6px;
+  padding: 0.58rem 0.8rem;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.86rem;
+  transition: all 0.15s ease;
+}
+
+.admin-nav .nav-link:hover {
+  background: rgba(200, 164, 93, 0.1);
+  color: var(--adm-gold-light);
+}
+
+.admin-nav .nav-link.active {
+  background: rgba(200, 164, 93, 0.18);
+  color: var(--adm-gold-light);
+  font-weight: 600;
+  border-left: 3px solid var(--adm-gold);
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-topbar {
+  background: var(--adm-surface);
+  border-bottom: 1px solid var(--adm-border);
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-content {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+.admin-card {
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.kpi-card {
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: 8px;
+  padding: 1.15rem 1.25rem;
+  height: 100%;
+}
+
+.kpi-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--adm-text);
+  line-height: 1.15;
+}
+
+.kpi-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--adm-muted);
+}
+
+.admin-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--adm-text);
+  --bs-table-border-color: rgba(255, 255, 255, 0.07);
+  --bs-table-hover-bg: rgba(200, 164, 93, 0.06);
+}
+
+.admin-table th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--adm-gold);
+  font-weight: 600;
+}
+
+.form-control, .form-select {
+  background-color: var(--adm-surface-2);
+  color: var(--adm-text);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: var(--adm-surface-2);
+  color: var(--adm-text);
+  border-color: var(--adm-gold);
+  box-shadow: 0 0 0 0.2rem rgba(200, 164, 93, 0.18);
+}
+
+.btn-gold {
+  background: var(--adm-gold);
+  color: #09090c;
+  border: 1px solid var(--adm-gold);
+  font-weight: 600;
+}
+
+.btn-gold:hover {
+  background: var(--adm-gold-light);
+  color: #09090c;
+}
+
+/* KANBAN CRM */
+.kanban-board {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  align-items: flex-start;
+}
+
+.kanban-column {
+  min-width: 285px;
+  max-width: 285px;
+  background: #121218;
+  border: 1px solid var(--adm-border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 230px);
+}
+
+.kanban-column-header {
+  padding: 0.8rem 0.95rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.kanban-column-body {
+  padding: 0.7rem;
+  overflow-y: auto;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.kanban-column-body.drag-over {
+  background: rgba(200, 164, 93, 0.1);
+  outline: 2px dashed var(--adm-gold);
+  outline-offset: -4px;
+}
+
+.kanban-card {
+  background: var(--adm-surface-2);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 6px;
+  padding: 0.8rem;
+  cursor: grab;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.kanban-card:hover {
+  border-color: var(--adm-gold);
+}
+
+.kanban-card.dragging {
+  opacity: 0.45;
+  transform: scale(0.98);
+}
+
+.kanban-card.unattended {
+  border-left: 3px solid #ef4444;
+}
+
+@media (max-width: 991.98px) {
+  .admin-sidebar {
+    position: fixed;
+    left: -270px;
+    top: 0;
+    bottom: 0;
+    z-index: 1050;
+    transition: left 0.25s ease;
+  }
+  .admin-sidebar.open {
+    left: 0;
+  }
+}
