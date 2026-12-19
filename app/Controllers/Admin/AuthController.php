@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 
 use App\Core\Auth;
 use App\Core\Controller;
+use App\Core\Database;
 use App\Core\Session;
 use App\Models\UserModel;
 use App\Services\ActivityLogger;
@@ -13,6 +14,9 @@ class AuthController extends Controller
 {
     public function loginForm(array $params = []): void
     {
+        if (!Database::isConnected()) {
+            $this->redirect('/instalar');
+        }
         if (Auth::check()) {
             $this->redirect('/admin');
         }

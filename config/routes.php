@@ -9,6 +9,7 @@ use App\Controllers\Admin\PropertyAdminController;
 use App\Controllers\Admin\ReportController;
 use App\Controllers\Admin\SettingsAdminController;
 use App\Controllers\Admin\UserAdminController;
+use App\Controllers\InstallController;
 use App\Controllers\LeadCaptureController;
 use App\Controllers\PropertyController;
 use App\Controllers\SeoController;
@@ -16,6 +17,12 @@ use App\Controllers\SiteController;
 use App\Core\Router;
 
 /** @var Router $router */
+
+// ==============================================================================
+// ASSISTENTE DE INSTALAÇÃO PLESK (disponível apenas antes de configurar .env)
+// ==============================================================================
+$router->get('/instalar', [InstallController::class, 'index']);
+$router->post('/instalar', [InstallController::class, 'run']);
 
 // ==============================================================================
 // SEO TÉCNICO & IA

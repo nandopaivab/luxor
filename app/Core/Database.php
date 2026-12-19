@@ -64,12 +64,23 @@ class Database
         return (string) (self::$config['driver'] ?? 'mysql');
     }
 
+    private static ?bool $availableCache = null;
+
     public static function isConnected(): bool
     {
+        if (self::$availableCache !== null) {
+            return self::$availableCache;
+        }
+        if (!is_file(LUXOR_ROOT . '/.env') && (self::$config['driver'] ?? 'mysql') === 'mysql') {
+            self::$availableCache = false;
+            return false;
+        }
         try {
             self::connection()->query('SELECT 1');
+            self::$availableCache = true;
             return true;
         } catch (\Throwable) {
+            self::$availableCache = false;
             return false;
         }
     }

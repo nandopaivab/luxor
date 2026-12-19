@@ -4,12 +4,16 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Core\Database;
+use App\Core\FallbackData;
 use PDO;
 
 class CatalogModel
 {
     public static function cities(bool $onlyActive = true): array
     {
+        if (!Database::isConnected()) {
+            return FallbackData::cities();
+        }
         $pdo = Database::connection();
         $sql = 'SELECT * FROM cities' . ($onlyActive ? ' WHERE is_active = 1' : '') . ' ORDER BY name ASC';
         return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
@@ -17,6 +21,9 @@ class CatalogModel
 
     public static function neighborhoods(?int $cityId = null, bool $onlyActive = true): array
     {
+        if (!Database::isConnected()) {
+            return [];
+        }
         $pdo = Database::connection();
         $where = [];
         $params = [];
@@ -39,6 +46,9 @@ class CatalogModel
 
     public static function propertyTypes(bool $onlyActive = true): array
     {
+        if (!Database::isConnected()) {
+            return FallbackData::propertyTypes();
+        }
         $pdo = Database::connection();
         $sql = 'SELECT * FROM property_types' . ($onlyActive ? ' WHERE is_active = 1' : '') . ' ORDER BY sort_order ASC, name ASC';
         return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
@@ -46,6 +56,9 @@ class CatalogModel
 
     public static function propertyFeatures(bool $onlyActive = true): array
     {
+        if (!Database::isConnected()) {
+            return [];
+        }
         $pdo = Database::connection();
         $sql = 'SELECT * FROM property_features' . ($onlyActive ? ' WHERE is_active = 1' : '') . ' ORDER BY category ASC, name ASC';
         return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);

@@ -4,12 +4,16 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Core\Database;
+use App\Core\FallbackData;
 use PDO;
 
 class PageModel
 {
     public static function all(?string $type = null): array
     {
+        if (!Database::isConnected()) {
+            return FallbackData::localPages();
+        }
         $pdo = Database::connection();
         $sql = 'SELECT p.*, s.meta_title, s.meta_description
                 FROM website_pages p
@@ -27,6 +31,9 @@ class PageModel
 
     public static function publishedLocalSeo(): array
     {
+        if (!Database::isConnected()) {
+            return FallbackData::localPages();
+        }
         $pdo = Database::connection();
         $stmt = $pdo->query(
             "SELECT * FROM website_pages WHERE page_type = 'local_seo' AND is_published = 1 ORDER BY id ASC"
@@ -36,6 +43,31 @@ class PageModel
 
     public static function findBySlug(string $slug, bool $onlyPublished = true): ?array
     {
+        if (!Database::isConnected()) {
+            foreach (FallbackData::localPages() as $lp) {
+                if ($lp['slug'] === $slug) {
+                    return $lp;
+                }
+            }
+            if ($slug === 'sobre') {
+                return [
+                    'slug' => 'sobre',
+                    'title' => 'Sobre a Luxor Negócios Imobiliários',
+                    'subtitle' => 'Representação patrimonial, estratégia comercial e atendimento reservado.',
+                    'content_html' => '<p>A <strong>LUXOR — Negócios Imobiliários</strong> (CRECI/ES 12.242-J) atua no mercado imobiliário capixaba com foco em imóveis selecionados, avaliação criteriosa e condução segura de cada negociação.</p>',
+                ];
+            }
+            if (in_array($slug, ['politica-de-privacidade', 'politica-de-cookies', 'termos-de-uso'], true)) {
+                return [
+                    'slug' => $slug,
+                    'title' => ucwords(str_replace('-', ' ', $slug)),
+                    'subtitle' => 'Conformidade LGPD — LUXOR Negócios Imobiliários.',
+                    'content_html' => '<p>A LUXOR Negócios Imobiliários trata dados pessoais com transparência e segurança conforme a LGPD (Lei nº 13.709/2018). Contato: contato@imoveisluxor.com.br.</p>',
+                    'updated_at' => date('Y-m-d'),
+                ];
+            }
+            return null;
+        }
         $pdo = Database::connection();
         $sql = 'SELECT p.*, s.meta_title, s.meta_description, s.canonical_url, s.og_title, s.og_description, s.og_image, s.robots, s.schema_type
                 FROM website_pages p

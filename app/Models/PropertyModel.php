@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Core\Database;
+use App\Core\FallbackData;
 use App\Services\UploadService;
 use PDO;
 
@@ -11,6 +12,16 @@ class PropertyModel
 {
     public static function search(array $filters = [], int $page = 1, int $perPage = 12, bool $publicOnly = true): array
     {
+        if (!Database::isConnected()) {
+            $all = FallbackData::properties();
+            return [
+                'items' => array_slice($all, 0, $perPage),
+                'total' => count($all),
+                'page' => 1,
+                'per_page' => $perPage,
+                'total_pages' => 1,
+            ];
+        }
         $pdo = Database::connection();
         $where = ['p.deleted_at IS NULL'];
         $params = [];
@@ -190,6 +201,14 @@ class PropertyModel
 
     public static function findBySlug(string $slug, bool $publicOnly = true): ?array
     {
+        if (!Database::isConnected()) {
+            foreach (FallbackData::properties() as $fp) {
+                if ($fp['slug'] === $slug) {
+                    return $fp;
+                }
+            }
+            return null;
+        }
         $pdo = Database::connection();
         $sql = "SELECT p.*,
                        c.name AS city_name, c.uf AS city_uf,
@@ -271,6 +290,9 @@ class PropertyModel
 
     public static function related(array $property, int $limit = 3): array
     {
+        if (!Database::isConnected()) {
+            return array_values(array_filter(FallbackData::properties(), static fn($p) => $p['id'] !== $property['id']));
+        }
         $pdo = Database::connection();
         $stmt = $pdo->prepare(
             "SELECT p.*, c.name AS city_name, n.name AS neighborhood_name, pt.name AS type_name,
@@ -293,6 +315,9 @@ class PropertyModel
 
     public static function incrementViews(int $id): void
     {
+        if (!Database::isConnected()) {
+            return;
+        }
         try {
             $pdo = Database::connection();
             $stmt = $pdo->prepare('UPDATE properties SET views_count = views_count + 1 WHERE id = :id');
@@ -303,6 +328,9 @@ class PropertyModel
 
     public static function allForSelect(): array
     {
+        if (!Database::isConnected()) {
+            return [];
+        }
         $pdo = Database::connection();
         return $pdo->query(
             'SELECT id, internal_code, title, status FROM properties WHERE deleted_at IS NULL ORDER BY id DESC'
@@ -311,6 +339,9 @@ class PropertyModel
 
     public static function allPublishedForSitemap(): array
     {
+        if (!Database::isConnected()) {
+            return FallbackData::properties();
+        }
         $pdo = Database::connection();
         return $pdo->query(
             'SELECT slug, title, updated_at, published_at, internal_code FROM properties WHERE is_published = 1 AND deleted_at IS NULL ORDER BY updated_at DESC'

@@ -15,6 +15,26 @@ class SettingModel
         if (self::$cache !== null) {
             return self::$cache;
         }
+        if (!Database::isConnected()) {
+            self::$cache = [
+                'company_name' => 'LUXOR — Negócios Imobiliários',
+                'company_legal_name' => 'Luxor Empreendimentos Imobiliários',
+                'company_creci' => 'CRECI/ES 12.242-J',
+                'company_tagline' => 'Seu patrimônio merece uma representação à altura.',
+                'company_phone' => '(27) 9.9696-8825',
+                'company_whatsapp' => '5527996968825',
+                'company_email' => 'contato@imoveisluxor.com.br',
+                'company_address' => 'Vitória — Espírito Santo',
+                'company_city' => 'Vitória',
+                'company_state' => 'ES',
+                'social_instagram' => 'https://www.instagram.com/imoveisluxorbr',
+                'social_youtube' => 'https://www.youtube.com/@ImoveisLuxor',
+                'enable_rentals' => '1',
+                'seo_site_title' => 'LUXOR — Negócios Imobiliários | Imóveis de Alto Padrão no Espírito Santo',
+                'seo_site_description' => 'Representação patrimonial, venda e avaliação de imóveis de alto padrão em Vitória, Vila Velha, Guarapari e Espírito Santo. CRECI/ES 12.242-J.',
+            ];
+            return self::$cache;
+        }
         try {
             $pdo = Database::connection();
             $rows = $pdo->query('SELECT setting_key, setting_value FROM website_settings')->fetchAll(PDO::FETCH_ASSOC);

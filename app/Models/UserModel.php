@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Core\Database;
+use App\Core\FallbackData;
 use PDO;
 
 class UserModel
@@ -29,6 +30,9 @@ class UserModel
 
     public static function brokers(bool $onlyActive = true): array
     {
+        if (!Database::isConnected()) {
+            return FallbackData::brokers();
+        }
         $pdo = Database::connection();
         $sql = 'SELECT b.*, u.name, u.email, u.phone, u.avatar, r.slug AS role_slug
                 FROM brokers b
